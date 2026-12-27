@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="merchant_navy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRON DRILL — Marine Cadet 21-Day Physical Campaign</title>
+  <style>
+    :root {
+      --bg: #07111e;
+      --surface: #0d1b2d;
+      --surface-2: #13253d;
+      --border: rgba(212, 175, 55, 0.24);
+      --border-strong: rgba(212, 175, 55, 0.54);
+      --primary: #d4af37;
+      --primary-soft: rgba(212, 175, 55, 0.16);
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --btn-pri-text: #07111e;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="amoled_crimson"] {
+      --bg: #000000;
+      --surface: #0b0d12;
+      --surface-2: #121620;
+      --border: rgba(239, 68, 68, 0.25);
+      --border-strong: rgba(239, 68, 68, 0.56);
+      --primary: #ef4444;
+      --primary-soft: rgba(239, 68, 68, 0.16);
+      --accent: #d4af37;
+      --btn-pri-text: #ffffff;
+    }
+
+    html[data-theme="grand_armee"] {
+      --bg: #0b101b;
+      --surface: #131b2e;
+      --surface-2: #1a2540;
+      --border: rgba(234, 179, 8, 0.26);
+      --border-strong: rgba(234, 179, 8, 0.58);
+      --primary: #eab308;
+      --primary-soft: rgba(234, 179, 8, 0.16);
+      --accent: #ef4444;
+      --btn-pri-text: #0b101b;
+    }
+
+    html[data-theme="house_of_wisdom"] {
+      --bg: #071614;
+      --surface: #0d221f;
+      --surface-2: #13302c;
+      --border: rgba(52, 211, 153, 0.26);
+      --border-strong: rgba(52, 211, 153, 0.56);
+      --primary: #34d399;
+      --primary-soft: rgba(52, 211, 153, 0.16);
+      --accent: #fbbf24;
+      --btn-pri-text: #071614;
+    }
+
+    html[data-theme="spartan_phalanx"] {
+      --bg: #140909;
+      --surface: #1f0e0e;
+      --surface-2: #2b1414;
+      --border: rgba(248, 113, 113, 0.28);
+      --border-strong: rgba(248, 113, 113, 0.58);
+      --primary: #dc2626;
+      --primary-soft: rgba(220, 38, 38, 0.18);
+      --accent: #f59e0b;
+      --btn-pri-text: #ffffff;
+    }
+
+    html[data-theme="samurai_shogun"] {
+      --bg: #0e0d12;
+      --surface: #18161f;
+      --surface-2: #221f2c;
+      --border: rgba(244, 63, 94, 0.26);
+      --border-strong: rgba(244, 63, 94, 0.56);
+      --primary: #f43f5e;
+      --primary-soft: rgba(244, 63, 94, 0.16);
+      --accent: #e2e8f0;
+      --btn-pri-text: #ffffff;
+    }
+
+    html[data-theme="roman_legion"] {
+      --bg: #15100c;
+      --surface: #211913;
+      --surface-2: #2e231a;
+      --border: rgba(217, 119, 6, 0.28);
+      --border-strong: rgba(217, 119, 6, 0.58);
+      --primary: #f59e0b;
+      --primary-soft: rgba(245, 158, 11, 0.16);
+      --accent: #ef4444;
+      --btn-pri-text: #15100c;
+    }
+
+    html[data-theme="arctic_fleet"] {
+      --bg: #06121a;
+      --surface: #0c1f2c;
+      --surface-2: #122d40;
+      --border: rgba(56, 189, 248, 0.26);
+      --border-strong: rgba(56, 189, 248, 0.56);
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --accent: #e2e8f0;
+      --btn-pri-text: #06121a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Topbar & Three-Dot Menu */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-crest {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+      display: grid; place-items: center; flex-shrink: 0;
+      color: var(--primary);
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; position: relative; }
+    .menu-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 60;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+    .menu-popover.open { display: flex; }
+
+    /* Master Personal Accordion with 5-second brass sweep */
+    .master-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .master-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .master-btn.anim-personal-5s::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--primary-soft) 45%, rgba(212, 175, 55, 0.35) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: brassSweep5s 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes brassSweep5s {
+      0%   { transform: translateX(-100%); opacity: 0.9; }
+      30%  { transform: translateX(0%); opacity: 1; }
+      75%  { transform: translateX(65%); opacity: 0.65; }
+      100% { transform: translateX(110%); opacity: 0; }
+    }
+
+    .nav-drawer {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 2px;
+    }
+    .nav-drawer.collapsed { display: none; }
+
+    /* Buttons & Cards */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--btn-pri-text);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.52); color: #f87171; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-ornate {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    }
+
+    .kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); }
+    .title-lg { font-size: 1.26rem; font-weight: 800; line-height: 1.25; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--font-mono); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; font-family: var(--font-mono); color: var(--primary); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .row-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .drill-acc {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .drill-acc.open { border-color: var(--border-strong); }
+    .drill-acc.done-row { border-color: rgba(16, 185, 129, 0.35); }
+    .drill-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+    }
+    .drill-toggle-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .drill-toggle-btn:hover { color: var(--primary); }
+    .drill-body {
+      display: none;
+      padding: 0 12px 11px 42px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.16);
+      font-size: 0.8rem;
+    }
+    .drill-acc.open .drill-body { display: flex; flex-direction: column; gap: 7px; padding-top: 9px; }
+    .drill-cue {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.42;
+    }
+    .drill-cue svg { flex-shrink: 0; margin-top: 2px; color: var(--primary); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .badge-emerald { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .badge-amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .badge-crimson { background: var(--primary-soft); border-color: var(--border-strong); color: var(--primary); }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
+
+    .input, select {
+      width: 100%; padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.84rem;
+    }
+    .input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* Auto-Shuffled Quote Banner (No manual shuffle button) */
+    .quote-bar {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .quote-progress {
+      position: absolute; top: 0; left: 0; height: 2px; width: 100%;
+      background: var(--primary); transform-origin: left center;
+      animation: quoteSweep 12s linear infinite;
+    }
+    @keyframes quoteSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .timer-display {
+      font-family: var(--font-mono); font-size: 2.2rem; font-weight: 800;
+      letter-spacing: 0.06em; color: var(--primary); text-align: center; padding: 8px 0;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .check-btn {
+      width: 24px; height: 24px; border-radius: 6px;
+      border: 1.5px solid var(--border-strong); background: var(--bg); color: #ffffff;
+      display: inline-grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .check-btn.done { background: var(--emerald); border-color: var(--emerald); }
+
+    .day-pill-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .day-pill {
+      padding: 7px 4px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .day-pill.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .day-pill.done { border-color: rgba(16, 185, 129, 0.55); background: var(--emerald-soft); color: #34d399; }
+    .day-pill.rest { opacity: 0.78; border-style: dashed; }
+
+    /* 5-Second Ceremony Overlay with 3 Auto-Shuffled Variations */
+    #ceremony-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #ceremony-overlay.active { display: flex; }
+    .cer-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .cer-emblem {
+      width: 96px; height: 96px;
+      border-radius: 24px;
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      display: grid; place-items: center;
+      color: var(--primary);
+      position: relative;
+    }
+    .cer-var-orbital .cer-emblem { animation: cerOrbital 5s ease-in-out forwards; }
+    .cer-var-tactical .cer-emblem { animation: cerTactical 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .cer-var-curtain .cer-emblem { animation: cerCurtain 5s ease-out forwards; }
+
+    @keyframes cerOrbital {
+      0%   { transform: scale(0.72) rotate(-180deg); opacity: 0; }
+      25%  { transform: scale(1.06) rotate(0deg); opacity: 1; }
+      75%  { transform: scale(1) rotate(8deg); opacity: 1; }
+      100% { transform: scale(0.96) rotate(0deg); opacity: 0.9; }
+    }
+    @keyframes cerTactical {
+      0%   { transform: translateY(28px) scale(0.85); opacity: 0; box-shadow: 0 0 0 0 var(--primary-soft); }
+      22%  { transform: translateY(0) scale(1); opacity: 1; box-shadow: 0 0 0 18px rgba(0,0,0,0); }
+      65%  { transform: scale(1.04); opacity: 1; box-shadow: 0 0 0 8px var(--primary-soft); }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+    @keyframes cerCurtain {
+      0%   { transform: scaleX(0.3) scaleY(1.2); opacity: 0; }
+      28%  { transform: scaleX(1.05) scaleY(0.98); opacity: 1; }
+      80%  { transform: scaleX(1) scaleY(1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.92; }
+    }
+    .cer-bar-track {
+      width: 240px; height: 4px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2); overflow: hidden; margin-top: 6px;
+    }
+    .cer-bar-fill {
+      width: 100%; height: 100%; background: var(--primary);
+      transform-origin: left center;
+      animation: cerBar5s 5s linear forwards;
+    }
+    @keyframes cerBar5s { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* In-Page Modal (Zero alert/confirm/prompt) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(94vw, 440px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+      padding: 9px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .pwa-install-row { display: none; }
+    html[data-pwa-installable="1"] .pwa-install-row { display: block; }
+
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+  <div id="ceremony-overlay" aria-live="polite">
+    <div class="cer-stage">
+      <div class="cer-emblem" id="cer-emblem"></div>
+      <div class="kicker" id="cer-kicker">MARINE CADET PHYSICAL CAMPAIGN</div>
+      <div class="title-lg" id="cer-title" style="font-size:1.45rem;">IRON DRILL</div>
+      <div class="muted" id="cer-sub" style="font-size:0.84rem;"></div>
+      <div class="cer-bar-track"><div class="cer-bar-fill" id="cer-bar-fill"></div></div>
+      <button type="button" class="btn btn-sm" id="btn-skip-ceremony" style="margin-top:6px;">Skip</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-crest" id="brand-crest" aria-hidden="true"></div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="hdr-title">IRON DRILL</div>
+          <div class="brand-sub" id="hdr-sub">Marine Cadet 2026–27 · Personal Physical Campaign</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="badge badge-crimson mono" id="hdr-rank" style="display:none;"></span>
+        <button type="button" class="btn btn-icon" id="btn-menu-toggle" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
+        <div class="menu-popover" id="menu-popover">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-open-profile">Profile</button>
+            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-lang-quick">EN / বাংলা</button>
+          </div>
+          <div class="kicker">Themes (8 · 5s Ceremony)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;" id="theme-menu-grid"></div>
+          <div class="pwa-install-row">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" id="btn-pwa-install">Install App</button>
+          </div>
+          <div class="kicker">Offline Backup</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-export-json">Export</button>
+            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-import-json">Import</button>
+            <input type="file" id="inp-import-json" accept="application/json" style="display:none;" />
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-open-reset">Reset Progress</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="quote-container"></div>
+
+    <div class="master-bar" id="master-bar" style="display:none;">
+      <button type="button" class="master-btn" id="btn-personal-master" aria-expanded="false">
+        <span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">
+          <span id="master-btn-lbl">PERSONAL PHYSICAL HQ</span>
+          <span class="badge badge-amber" id="master-active-pill" style="font-size:0.68rem;letter-spacing:0.03em;text-transform:none;"></span>
+        </span>
+        <span class="mono" id="master-btn-caret">▸</span>
+      </button>
+      <nav class="nav-drawer collapsed" id="nav-bar" aria-label="Personal Campaign Sections"></nav>
+    </div>
+
+    <main id="main-view" style="display:flex;flex-direction:column;gap:14px;"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'iron_drill_personal_campaign_v2';
+
+      const THEMES = {
+        merchant_navy:   { en: 'Merchant Navy',   bn: 'মার্চেন্ট নেভি',  icon: 'anchor',   motto: 'Steady Helm · Iron Discipline', ranks: ['Cadet', 'Deckhand', 'Quartermaster', '3rd Officer', 'Chief Mate', 'Master Mariner'] },
+        amoled_crimson:  { en: 'AMOLED Crimson',  bn: 'অ্যামোলেড রেড',   icon: 'crosshair', motto: 'Pure Black · Zero Distraction', ranks: ['Recruit', 'Vanguard', 'Striker', 'Squad Leader', 'Commander', 'Field Marshal'] },
+        grand_armee:     { en: 'Grand Armée',     bn: 'গ্র্যান্ড আর্মি',   icon: 'star',     motto: 'Audacity & Endurance',          ranks: ['Voltigeur', 'Corporal', 'Sergeant', 'Captain', 'Colonel', 'Marshal'] },
+        house_of_wisdom: { en: 'House of Wisdom', bn: 'হাউস অব উইজডম',  icon: 'crescent', motto: 'Clarity, Strength & Measure',   ranks: ['Seeker', 'Scribe', 'Scholar', 'Navigator', 'Steward', 'Master'] },
+        spartan_phalanx: { en: 'Spartan Phalanx', bn: 'স্পার্টান',        icon: 'shield',   motto: 'Shields Locked · Never Yield',  ranks: ['Youth', 'Hoplite', 'Lochagos', 'Polemarch', 'Strategos', 'Commander'] },
+        samurai_shogun:  { en: 'Samurai Shogun',  bn: 'সামুরাই',         icon: 'blade',    motto: 'Still Mind · Swift Action',     ranks: ['Ashigaru', 'Ronin', 'Samurai', 'Hatamoto', 'Daimyo', 'Shogun'] },
+        roman_legion:    { en: 'Roman Legion',    bn: 'রোমান লিজিয়ন',    icon: 'eagle',    motto: 'March in Order · Endure',       ranks: ['Tiro', 'Miles', 'Optio', 'Centurion', 'Tribune', 'Legatus'] },
+        arctic_fleet:    { en: 'Arctic Fleet',    bn: 'আর্কটিক ফ্লিট',    icon: 'compass',  motto: 'Cold Focus · True Bearing',     ranks: ['Seaman', 'Helmsman', 'Boatswain', 'Lieutenant', 'Captain', 'Admiral'] }
+      };
+
+      function getIconSvg(kind, size) {
+        const s = size || 20;
+        const map = {
+          anchor: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><line x1="12" y1="7.2" x2="12" y2="21"/><path d="M5 13a7 7 0 0 0 14 0"/><line x1="8" y1="10" x2="16" y2="10"/></svg>`,
+          crescent: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,
+          crosshair: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>`,
+          shield: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+          star: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>`,
+          compass: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg>`,
+          blade: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L19 5"/><path d="M15 4l5 5"/><path d="M7 13l4 4"/></svg>`,
+          eagle: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9 4 9-4"/><path d="M5 13l7 3 7-3"/><line x1="12" y1="6" x2="12" y2="20"/></svg>`
+        };
+        return map[kind] || map.anchor;
+      }
+
+      const QUOTES = [
+        { en: 'Victory belongs to the most persevering.', bn: 'বিজয় তাদেরই, যারা শেষ পর্যন্ত অটল থাকে।', author: 'Napoleon Bonaparte' },
+        { en: 'Sweat more in training so you bleed less in battle.', bn: 'অনুশীলনে যত বেশি ঘাম ঝরাবে, পরীক্ষায় তত কম কষ্ট হবে।', author: 'Spartan Maxim' },
+        { en: '90% fail rope climbing by pulling with arms alone. Lock the J-Hook and stand with your legs.', bn: '৯০% পরীক্ষার্থী শুধু হাতের জোরে উঠতে গিয়ে আটকে যায়। J-Hook লক করে পায়ের জোরে দাঁড়ান।', author: 'Rope Field Manual' },
+        { en: 'Strength is built during recovery; respect your two weekly rest days.', bn: 'পেশি শক্ত হয় বিশ্রামের সময়; সপ্তাহের ২টি বিশ্রাম দিন কখনো বাদ দেবেন না।', author: 'Zero-Injury Rule' },
+        { en: 'Control the first 100 meters so your legs obey in the final 100.', bn: 'প্রথম ১০০ মিটার নিয়ন্ত্রণে রাখুন, যাতে শেষ ১০০ মিটারে পা ভারী না হয়ে যায়।', author: '400m Pacing Doctrine' },
+        { en: 'He who conquers himself is the mightiest warrior.', bn: 'যিনি নিজেকে জয় করেন, তিনিই শ্রেষ্ঠ যোদ্ধা।', author: 'Confucius' },
+        { en: 'Discipline is the soul of an army; it makes small numbers formidable.', bn: 'শৃঙ্খলাই বাহিনীর প্রাণ; এটি স্বল্প শক্তিকেও অজেয় করে।', author: 'George Washington' },
+        { en: 'The impediment to action advances action. What stands in the way becomes the way.', bn: 'কাজের বাধাই অগ্রগতির পথ; যা সামনে দাঁড়ায় তাই পথ হয়ে ওঠে।', author: 'Marcus Aurelius' },
+        { en: 'Know the terrain and know yourself, and you need not fear a hundred battles.', bn: 'মাঠ আর নিজেকে জানলে শত যুদ্ধেও পরাজয়ের ভয় নেই।', author: 'Sun Tzu' },
+        { en: 'A smooth sea never made a skilled sailor.', bn: 'শান্ত সমুদ্র কখনো দক্ষ নাবিক তৈরি করে না।', author: 'Maritime Proverb' },
+        { en: 'Perseverance is not a long race; it is many short races one after the other.', bn: 'অধ্যবসায় কোনো একটি দীর্ঘ দৌড় নয়; এটি পরপর অনেক ছোট দৌড়ের সমষ্টি।', author: 'Field Doctrine' },
+        { en: 'Mastery is forged through daily repetition, never last-minute panic.', bn: 'দক্ষতা তৈরি হয় প্রতিদিনের অনুশীলনে, শেষ মুহূর্তের তাড়াহুড়োয় নয়।', author: 'Marshal Davout' }
+      ];
+
+      const DAYS_21 = [
+        { day: 1,  rest: false, checkpoint: '', modBn: 'গ্রিপ + পুশ-আপ', modEn: 'Grip + Push-up',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ (জাম্পিং জ্যাক, জয়েন্ট ও আঙুল গরম)', 'ব্যান্ড Row/Curl ৩×১২', 'Bucket Hold ৩×৩০ সে.', 'হ্যান্ডেল Push-up ৩×সর্বোচ্চ', 'ফোম-বার Sit-up ৩×১২', '৩ মি. কুল-ডাউন ও স্ট্রেচিং'],
+          tasksEn: ['5 min Warm-up (Jumping Jacks, Joint & Finger warm-up)', 'Band Row/Curl 3×12', 'Towel Bucket Hold 3×30s', 'Handle Push-up 3×Max', 'Foam-bar Sit-up 3×12', '3 min Cool-down & Stretch'] },
+        { day: 2,  rest: true,  checkpoint: '', modBn: 'বিশ্রাম', modEn: 'Rest Day',
+          tasksBn: ['১৫ মি. হালকা হাঁটা', 'কবজি ও কাঁধ হালকা স্ট্রেচিং', 'পর্যাপ্ত পানি ও ৭ ঘণ্টা ঘুম'],
+          tasksEn: ['15 min easy walk', 'Light wrist & shoulder stretching', 'Hydration & 7 hrs sleep'] },
+        { day: 3,  rest: false, checkpoint: '', modBn: 'দৌড় + কোর', modEn: 'Run + Core',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'ট্রেডমিল বেল্টে ০.৪ কিমি × ২ সেট', 'ফোম-বার Sit-up ৩×১২', 'Bucket Hold ৩×৩০ সে.', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Manual treadmill belt 0.4 km × 2 sets', 'Foam-bar Sit-up 3×12', 'Towel Bucket Hold 3×30s', '3 min Cool-down'] },
+        { day: 4,  rest: false, checkpoint: '', modBn: 'গ্রিপ + পুল', modEn: 'Grip + Pull',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'Inverted Row ৩×৯ (টেবিলের নিচে)', 'ব্যান্ড Row/Curl ৩×১৫', 'হ্যান্ডেল Push-up ৩×সর্বোচ্চ', 'Plank ২×৩০ সে.', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Inverted Row 3×9 (under sturdy table)', 'Band Row/Curl 3×15', 'Handle Push-up 3×Max', 'Plank 2×30s', '3 min Cool-down'] },
+        { day: 5,  rest: false, checkpoint: '', modBn: 'দৌড় + J-Hook', modEn: 'Run + J-Hook',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', '৪০০ মি. পেস দৌড় (৮০% → ৭৫% → স্প্রিন্ট)', 'আয়নার সামনে/দড়িতে J-Hook পা লক ১০ বার অনুশীলন', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', '400m Paced Run (80% → 75% → Sprint)', 'Practice J-Hook foot-lock 10 reps (mirror or rope)', '3 min Cool-down'] },
+        { day: 6,  rest: true,  checkpoint: '', modBn: 'বিশ্রাম', modEn: 'Rest Day',
+          tasksBn: ['সম্পূর্ণ বিশ্রাম (পেশি রিকভারি)', 'পর্যাপ্ত পানি ও প্রোটিন', '৭ ঘণ্টা গভীর ঘুম'],
+          tasksEn: ['Complete rest (muscle recovery)', 'Adequate water & protein', '7 hours quality sleep'] },
+        { day: 7,  rest: false, checkpoint: 'mini', modBn: 'সপ্তাহ-১ টেস্ট', modEn: 'Week-1 Mini Test',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'মিনি টেস্ট: ৪০০ মি. সময় মাপুন', 'টানা কতটি নিখুঁত পুশ-আপ হয় নোট করুন', 'কত সেকেন্ড হ্যাং / Bucket Hold পারেন মাপুন'],
+          tasksEn: ['5 min Warm-up', 'Mini Test: Time your 400m run', 'Count max unbroken clean push-ups', 'Time max Hang / Towel Bucket Hold'] },
+        { day: 8,  rest: false, checkpoint: '', modBn: 'গ্রিপ + পুশ-আপ', modEn: 'Grip + Push-up',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'ব্যান্ড Row/Curl ৩×১৫', 'Bucket Hold ৩×৪০ সে.', 'হ্যান্ডেল Push-up ৩×১০+', 'ফোম-বার Sit-up ৩×১৫', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Band Row/Curl 3×15', 'Towel Bucket Hold 3×40s', 'Handle Push-up 3×10+', 'Foam-bar Sit-up 3×15', '3 min Cool-down'] },
+        { day: 9,  rest: true,  checkpoint: '', modBn: 'বিশ্রাম', modEn: 'Rest Day',
+          tasksBn: ['হালকা স্ট্রেচিং ও ১৫ মি. হাঁটা', 'ফোরআর্ম ও কাঁধ রিল্যাক্স রাখুন'],
+          tasksEn: ['Light stretching & 15 min walk', 'Keep forearms & shoulders relaxed'] },
+        { day: 10, rest: false, checkpoint: '', modBn: 'দৌড় + কোর', modEn: 'Run + Core',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'ট্রেডমিল বেল্টে ০.৪ কিমি × ৩ সেট (বিশ্রাম ৯০ সে.)', 'ফোম-বার Sit-up ৩×১৫', 'Bucket Hold ৩×৪০ সে.', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Manual treadmill belt 0.4 km × 3 sets (90s rest)', 'Foam-bar Sit-up 3×15', 'Towel Bucket Hold 3×40s', '3 min Cool-down'] },
+        { day: 11, rest: false, checkpoint: '', modBn: 'গ্রিপ + নেগেটিভ', modEn: 'Grip + Negatives',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'Inverted Row ৩×১১', 'ব্যান্ড Row/Curl ৩×১৮', 'ফ্লোর/হ্যান্ডেল Push-up ৩×১২', 'Bucket Hold ৩×৪৫ সে.', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Inverted Row 3×11', 'Band Row/Curl 3×18', 'Floor/Handle Push-up 3×12', 'Towel Bucket Hold 3×45s', '3 min Cool-down'] },
+        { day: 12, rest: false, checkpoint: '', modBn: 'দৌড় + রোপ', modEn: 'Run + Rope',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', '৪০০ মি. টাইমড দৌড়', 'সম্ভব হলে আসল দড়িতে J-Hook দিয়ে ৩ মি. ওঠার প্রথম চেষ্টা (ধীরে হাতে-হাতে নামুন)', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', '400m Timed Run', 'First real rope 3m J-Hook attempt if available (descend hand-over-hand)', '3 min Cool-down'] },
+        { day: 13, rest: true,  checkpoint: '', modBn: 'বিশ্রাম', modEn: 'Rest Day',
+          tasksBn: ['সম্পূর্ণ বিশ্রাম ও রিকভারি', 'আগামীকালের ১৪-দিনের চেকপয়েন্টের জন্য ফ্রেশ থাকুন'],
+          tasksEn: ['Complete rest & recovery', 'Stay fresh for tomorrow’s Day-14 Checkpoint'] },
+        { day: 14, rest: false, checkpoint: 'min', modBn: 'ন্যূনতম চেকপয়েন্ট', modEn: 'Minimum Checkpoint',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', '১৪-দিনের পাস টেস্ট: ৪০০ মি. দৌড়', 'টানা ১০+ নিখুঁত পুশ-আপ', '৪৫ সে. গ্রিপ হোল্ড / ৩ মি. রোপ ক্লাইম্ব'],
+          tasksEn: ['5 min Warm-up', 'Day-14 Pass Test: 400m Run', '10+ unbroken clean push-ups', '45s Grip Hold / 3m Rope Climb'] },
+        { day: 15, rest: false, checkpoint: '', modBn: 'স্ট্রেংথ বুস্ট', modEn: 'Strength Boost',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'ব্যান্ড Row/Curl ৩×১৮', 'Bucket Hold ৩×৫০ সে. (ভারী)', 'হ্যান্ডেল Push-up ৩×১৪', 'ফোম-বার Sit-up ৩×১৮', '৩ মি. কুল-ডাউন'],
+          tasksEn: ['5 min Warm-up', 'Band Row/Curl 3×18', 'Towel Bucket Hold 3×50s (heavy)', 'Handle Push-up 3×14', 'Foam-bar Sit-up 3×18', '3 min Cool-down'] },
+        { day: 16, rest: true,  checkpoint: '', modBn: 'বিশ্রাম', modEn: 'Rest Day',
+          tasksBn: ['হালকা হাঁটা ও ফোরআর্ম ম্যাসাজ', 'পানি ও প্রোটিন গ্রহণ'],
+          tasksEn: ['Light walk & forearm massage', 'Hydration & protein intake'] },
+        { day: 17, rest: false, checkpoint: '', modBn: 'স্পিড + কোর', modEn: 'Speed + Core',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'ট্রেডমিল বেল্টে ০.৪ কিমি × ৩ (দ্রুত পেস)', 'Plank ২×৪৫ সে.', 'ফোম-বার Sit-up ৩×১৮', 'Bucket Hold ৩×৫০ সে.'],
+          tasksEn: ['5 min Warm-up', 'Manual treadmill belt 0.4 km × 3 (fast pace)', 'Plank 2×45s', 'Foam-bar Sit-up 3×18', 'Towel Bucket Hold 3×50s'] },
+        { day: 18, rest: false, checkpoint: '', modBn: 'রোপ সিমুলেশন', modEn: 'Rope Simulation',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'Inverted Row ৩×১২', 'ব্যান্ড Row/Curl ৩×২০', 'ফ্লোর Push-up ৩×১৫', 'Bucket Hold ৩×৬০ সে.'],
+          tasksEn: ['5 min Warm-up', 'Inverted Row 3×12', 'Band Row/Curl 3×20', 'Floor Push-up 3×15', 'Towel Bucket Hold 3×60s'] },
+        { day: 19, rest: false, checkpoint: '', modBn: 'আসল রোপ ড্রিল', modEn: 'Real Rope Drill',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'মাঠ/জিমে আসল দড়িতে J-Hook-এ ২ বার ৩ মি. ওঠা-নামা', 'সর্বদা হাতে-হাতে নিরাপদে নামুন (কখনো পিছলে নয়)'],
+          tasksEn: ['5 min Warm-up', '2× real rope 3m climbs with J-Hook at field/gym', 'Always descend slowly hand-over-hand (never slide)'] },
+        { day: 20, rest: true,  checkpoint: '', modBn: 'ট্যাপার / বিশ্রাম', modEn: 'Taper / Rest',
+          tasksBn: ['হালকা স্ট্রেচিং (পরীক্ষার আগে পেশি ফ্রেশ রাখুন)', 'ভারী ব্যায়াম বন্ধ রাখুন ও ভালো ঘুম'],
+          tasksEn: ['Light stretching (keep muscles fresh before gate)', 'Stop heavy training & sleep well'] },
+        { day: 21, rest: false, checkpoint: 'final', modBn: 'চূড়ান্ত ফিটনেস গেট', modEn: 'Final Fitness Gate',
+          tasksBn: ['৫ মি. ওয়ার্ম-আপ', 'পূর্ণ মক ফিজিক্যাল: ৪০০ মি. দৌড় (≤ ১:৩০)', '৫ মি. বিশ্রাম → টানা ১৫+ নিখুঁত পুশ-আপ', '৩ মি. রোপ ক্লাইম্ব (J-Hook লকসহ)'],
+          tasksEn: ['5 min Warm-up', 'Full Mock Physical: 400m Run (≤ 1:30)', '5 min Rest → 15+ unbroken clean push-ups', '3m Rope Climb (with J-Hook lock)'] }
+      ];
+
+      const WEEKLY_PLAN = [
+        { dBn: 'শনি', dEn: 'Sat', fBn: 'রোপ গ্রিপ + পুলিং + পুশ-আপ', fEn: 'Rope Grip + Pulling + Push-up', wBn: 'ওয়ার্ম-আপ → ট্রেডমিল ব্যান্ড Row/Curl + Towel Hold + হ্যান্ডেল Push-up + ফোম-বার Sit-up', wEn: 'Warm-up → Band Row/Curl + Towel Hold + Handle Push-up + Foam-bar Sit-up' },
+        { dBn: 'রবি', dEn: 'Sun', fBn: 'বিশ্রাম (Rest / হাঁটা)', fEn: 'Rest / Light Walk', wBn: '১৫ মিনিট হালকা হাঁটা ও স্ট্রেচিং (পেশি রিকভারি)', wEn: '15 min light walk & stretching (muscle recovery)' },
+        { dBn: 'সোম', dEn: 'Mon', fBn: '৪০০ মি. দৌড় + কোর + গ্রিপ', fEn: '400m Run + Core + Grip', wBn: 'ওয়ার্ম-আপ → ম্যানুয়াল বেল্টে ০.৪ কিমি × ৩ সেট + ফোম-বার Sit-up + Towel Hold', wEn: 'Warm-up → Manual belt 0.4 km × 3 sets + Foam-bar Sit-up + Towel Hold' },
+        { dBn: 'মঙ্গল', dEn: 'Tue', fBn: 'রোপ গ্রিপ + পুলিং + পুশ-আপ', fEn: 'Rope Grip + Pulling + Push-up', wBn: 'ওয়ার্ম-আপ → Inverted Row + ব্যান্ড Row/Curl + হ্যান্ডেল Push-up + Towel Hold', wEn: 'Warm-up → Inverted Row + Band Row/Curl + Handle Push-up + Towel Hold' },
+        { dBn: 'বুধ', dEn: 'Wed', fBn: '৪০০ মি. দৌড় + টেকনিক প্র্যাকটিস', fEn: '400m Run + Technique', wBn: 'ওয়ার্ম-আপ → মাঠে/বেল্টে ৪০০ মি. টাইমড দৌড় + J-Hook ফুট-লক ড্রিল', wEn: 'Warm-up → Field/belt 400m timed run + J-Hook foot-lock drill' },
+        { dBn: 'বৃহঃ', dEn: 'Thu', fBn: 'বিশ্রাম (Rest / স্ট্রেচিং)', fEn: 'Rest / Stretching', wBn: 'সম্পূর্ণ বিশ্রাম, পর্যাপ্ত পানি ও ৭ ঘণ্টা ঘুম', wEn: 'Full rest, hydration & 7 hours sleep' },
+        { dBn: 'শুক্র', dEn: 'Fri', fBn: 'সাপ্তাহিক মক টেস্ট (বাস্তব যাচাই)', fEn: 'Weekly Mock Test', wBn: 'টানা ৩ ইভেন্ট পরীক্ষা: ৪০০ মি. দৌড় + ১০+ পুশ-আপ + হ্যাং/রোপ টেস্ট', wEn: '3-Event Test: 400m Run + 10+ Push-ups + Hang/Rope Test' }
+      ];
+
+      const ROPE_EXERCISES = [
+        { name: '1. Towel Bucket Hold', subBn: 'দড়ির গ্রিপ শক্তি', subEn: 'Rope Grip Strength',
+          howBn: '১০–১৫ কেজি পানি/বই ভর্তি বালতি বা ব্যাগের হাতলে মোটা তোয়ালে পেঁচিয়ে দুহাতে চেপে ধরে সোজা দাঁড়িয়ে থাকুন।',
+          howEn: 'Wrap a thick towel around a 10–15 kg water/book bucket handle, grip tight with both hands, and stand tall.',
+          sets: '3 × 30–45s (Rest 60s)', progBn: 'সপ্তাহ ১: ৩০ সে. · সপ্তাহ ২: ৪৫ সে. · সপ্তাহ ৩: ৬০ সে. / ভারী', progEn: 'Wk 1: 30s · Wk 2: 45s · Wk 3: 60s / heavier' },
+        { name: '2. Inverted Row', subBn: 'টেবিলের নিচে পুল', subEn: 'Under-Table Pull',
+          howBn: 'মজবুত কাঠের টেবিলের নিচে চিত হয়ে শুয়ে টেবিলের প্রান্ত দুহাতে ধরুন। শরীর সোজা রেখে বুক টেবিলের কিনারায় ছোঁয়ান ও ধীরে নামুন।',
+          howEn: 'Lie under a sturdy wooden table, grip the edge with both hands, keep body straight, pull chest to edge, lower slowly.',
+          sets: '3 × 8–12 reps (Rest 60s)', progBn: 'শুরুতে হাঁটু ভাঁজ করে; সহজ হলে পা সোজা করে করুন।', progEn: 'Start with bent knees; straighten legs as you get stronger.' },
+        { name: '3. Blue Resistance Band Row & Curl', subBn: 'ট্রেডমিলের ব্যান্ড', subEn: 'Treadmill Bands',
+          howBn: 'ট্রেডমিলের নীল ব্যান্ড দুটি ধরে পিঠ সোজা রেখে কোমরের দিকে টানুন (Row) এবং হাত ভাঁজ করে Bicep Curl করুন।',
+          howEn: 'Hold both blue treadmill bands with straight back; pull to waist (Row) and curl forearms (Bicep Curl).',
+          sets: '3 × 15 each (Rest 45s)', progBn: 'প্রতি সপ্তাহে ২–৩ রেপ বাড়ান বা পিছিয়ে দাঁড়িয়ে টান বাড়ান।', progEn: 'Add 2–3 reps weekly or step back to increase tension.' },
+        { name: '4. Negative Pull-ups', subBn: 'পুল-আপ না পারলে', subEn: 'Pull-up Builder',
+          howBn: 'কেবল ছাদ বা পার্কের মজবুত লোহার বারে (ট্রেডমিলে নয়) লাফিয়ে থুতনি বারের ওপরে তুলে ধীরে ধীরে ৪–৫ সেকেন্ডে নিচে নামুন।',
+          howEn: 'Only on a solid roof/park iron bar (NEVER treadmill): jump chin over bar and lower slowly over 4–5 seconds.',
+          sets: '3 × 4–6 reps (Rest 90s)', progBn: '১০–১৪ দিনে ১–৩টি পূর্ণাঙ্গ পুল-আপ চলে আসবে।', progEn: 'Builds 1–3 full strict pull-ups in 10–14 days.' },
+        { name: '5. Foam-Bar Sit-up & Knee Raise', subBn: 'ট্রেডমিলের কোর বার', subEn: 'Treadmill Core Bar',
+          howBn: 'ট্রেডমিলের সামনের ফোম বারে পা আটকে নিয়ন্ত্রিত Sit-up করুন (অথবা মেঝেতে Knee Raise)—দড়িতে পা তুলতে অপরিহার্য।',
+          howEn: 'Hook feet under the front foam bar for controlled Sit-ups (or floor Knee Raises)—essential for tucking knees on rope.',
+          sets: '3 × 12–15 reps (Rest 45s)', progBn: 'প্রতি ৩ দিনে ২টি করে রেপ বাড়ান; ঘাড়ে ঝাঁকি দেবেন না।', progEn: 'Add 2 reps every 3 days; do not jerk your neck.' }
+      ];
+
+      const DEFAULT_STATE = {
+        onboarded: false,
+        wizardStep: 1,
+        profile: { firstName: 'Commander', callsign: 'Vanguard', plan: 'solid_21', examDate: '2027-01-25' },
+        lang: 'bn',
+        theme: 'merchant_navy',
+        activeTab: 'command',
+        navOpen: false,
+        selectedDay: 1,
+        trackerFilter: 'all',
+        completedDays: {},
+        taskChecks: {},
+        dayNotes: {},
+        dailyLogs: {},
+        gateChecks: { run400: false, pushup15: false, rope3m: false, bmiOk: false },
+        bmi: { heightFt: 5, heightIn: 7, weightKg: 62 },
+        mockLogs: [],
+        merit: 0,
+        soundOn: true
+      };
+
+      function hydrateState(parsed) {
+        const p = (parsed && typeof parsed === 'object') ? parsed : {};
+        const next = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), p);
+        next.profile = Object.assign({}, DEFAULT_STATE.profile, (p.profile && typeof p.profile === 'object') ? p.profile : {});
+        next.completedDays = Object.assign({}, (p.completedDays && typeof p.completedDays === 'object') ? p.completedDays : {});
+        next.taskChecks = Object.assign({}, (p.taskChecks && typeof p.taskChecks === 'object') ? p.taskChecks : {});
+        next.dayNotes = Object.assign({}, (p.dayNotes && typeof p.dayNotes === 'object') ? p.dayNotes : {});
+        next.dailyLogs = Object.assign({}, (p.dailyLogs && typeof p.dailyLogs === 'object') ? p.dailyLogs : {});
+        next.gateChecks = Object.assign({}, DEFAULT_STATE.gateChecks, (p.gateChecks && typeof p.gateChecks === 'object') ? p.gateChecks : {});
+        const rawBmi = (p.bmi && typeof p.bmi === 'object') ? p.bmi : {};
+        if (rawBmi.heightFt === undefined && Number.isFinite(Number(rawBmi.heightCm)) && Number(rawBmi.heightCm) >= 100) {
+          const totIn = Number(rawBmi.heightCm) / 2.54;
+          rawBmi.heightFt = Math.floor(totIn / 12);
+          rawBmi.heightIn = Math.round((totIn % 12) * 2) / 2;
+        }
+        next.bmi = {
+          heightFt: Math.max(3, Math.min(8, Number.isFinite(Number(rawBmi.heightFt)) ? Math.floor(Number(rawBmi.heightFt)) : DEFAULT_STATE.bmi.heightFt)),
+          heightIn: Math.max(0, Math.min(11.5, Number.isFinite(Number(rawBmi.heightIn)) ? Number(rawBmi.heightIn) : DEFAULT_STATE.bmi.heightIn)),
+          weightKg: Math.max(25, Math.min(180, Number.isFinite(Number(rawBmi.weightKg)) ? Number(rawBmi.weightKg) : DEFAULT_STATE.bmi.weightKg))
+        };
+        next.navOpen = false;
+        next.mockLogs = Array.isArray(p.mockLogs) ? p.mockLogs : [];
+        if (!THEMES[next.theme]) next.theme = 'merchant_navy';
+        if (next.lang !== 'bn' && next.lang !== 'en') next.lang = 'bn';
+        if (!['command', 'tracker', 'manuals', 'weekly', 'gate'].includes(next.activeTab)) next.activeTab = 'command';
+        const dNum = Number(next.selectedDay);
+        next.selectedDay = (Number.isInteger(dNum) && dNum >= 1 && dNum <= 21) ? dNum : 1;
+        return next;
+      }
+
+      let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = hydrateState(JSON.parse(raw));
+      } catch (_) {}
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      // Healthy Merit System (blocks late-night cramming 22:00 - 04:59)
+      function awardMerit(pts) {
+        const hr = new Date().getHours();
+        if (hr >= 22 || hr < 5) {
+          toast(state.lang === 'bn' ? 'রাত ১০টা–ভোর ৫টা বিশ্রাম সময়: মেরিট ব্লকড (ঘুম পেশি গড়ে)।' : 'Rest hours (22:00–04:59): merit paused to protect recovery.');
+          return;
+        }
+        state.merit = (state.merit || 0) + pts;
+      }
+
+      function getRankTitle() {
+        const th = THEMES[state.theme] || THEMES.merchant_navy;
+        const idx = Math.min(th.ranks.length - 1, Math.floor((state.merit || 0) / 80));
+        return th.ranks[idx];
+      }
+
+      // 5-Second Ceremony Engine (3 auto-shuffled variations per theme)
+      let cerTimer = null;
+      let lastCerVar = -1;
+      function triggerCeremony(subtitleOverride) {
+        const ov = document.getElementById('ceremony-overlay');
+        const th = THEMES[state.theme] || THEMES.merchant_navy;
+        const vars = ['cer-var-orbital', 'cer-var-tactical', 'cer-var-curtain'];
+        let pick = Math.floor(Math.random() * vars.length);
+        if (pick === lastCerVar) pick = (pick + 1) % vars.length;
+        lastCerVar = pick;
+
+        ov.className = 'active ' + vars[pick];
+        document.getElementById('cer-emblem').innerHTML = getIconSvg(th.icon, 44);
+        document.getElementById('cer-kicker').textContent = (state.lang === 'bn' ? th.bn : th.en).toUpperCase();
+        document.getElementById('cer-title').textContent = state.profile.callsign || state.profile.firstName || 'IRON DRILL';
+        document.getElementById('cer-sub').textContent = subtitleOverride || th.motto;
+        const bar = document.getElementById('cer-bar-fill');
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = 'cerBar5s 5s linear forwards';
+
+        if (cerTimer) clearTimeout(cerTimer);
+        cerTimer = setTimeout(() => { ov.className = ''; }, 5000);
+      }
+
+      function triggerMasterBtnAnim() {
+        const mb = document.getElementById('btn-personal-master');
+        if (!mb) return;
+        mb.classList.remove('anim-personal-5s');
+        void mb.offsetWidth;
+        mb.classList.add('anim-personal-5s');
+      }
+
+      // Web Audio Beep
+      function playBeep(freq, dur) {
+        if (!state.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ac = new AudioCtx();
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq || 880;
+          g.gain.value = 0.12;
+          osc.connect(g); g.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + (dur || 0.18));
+        } catch (_) {}
+      }
+
+      // Drill Timer & 400m Stopwatch
+      const timer = { mode: 'countdown', label: 'Bucket Hold 30s', totalSec: 30, remSec: 30, elapsedMs: 0, running: false, lastTick: 0, intervalId: null };
+      function fmtTimer() {
+        if (timer.mode === 'stopwatch') {
+          const cs = Math.floor(timer.elapsedMs / 10);
+          return `${String(Math.floor(cs / 6000)).padStart(2, '0')}:${String(Math.floor((cs % 6000) / 100)).padStart(2, '0')}.${String(cs % 100).padStart(2, '0')}`;
+        }
+        const s = Math.max(0, Math.ceil(timer.remSec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function updateTimerDom() {
+        const d = document.getElementById('drill-timer-val');
+        const l = document.getElementById('drill-timer-lbl');
+        const b = document.getElementById('btn-timer-toggle');
+        if (d) d.textContent = fmtTimer();
+        if (l) l.textContent = timer.label;
+        if (b) b.textContent = timer.running ? (state.lang === 'bn' ? 'বিরতি' : 'Pause') : (state.lang === 'bn' ? 'শুরু' : 'Start');
+      }
+      function stopTimerLoop() {
+        timer.running = false;
+        if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+        updateTimerDom();
+      }
+      function startTimerLoop() {
+        if (timer.running) return;
+        if (timer.mode === 'countdown' && timer.remSec <= 0) timer.remSec = timer.totalSec;
+        timer.running = true;
+        timer.lastTick = performance.now();
+        playBeep(660, 0.1);
+        timer.intervalId = setInterval(() => {
+          const now = performance.now();
+          const dt = (now - timer.lastTick) / 1000;
+          timer.lastTick = now;
+          if (timer.mode === 'stopwatch') timer.elapsedMs += dt * 1000;
+          else {
+            timer.remSec -= dt;
+            if (timer.remSec <= 0) {
+              timer.remSec = 0;
+              stopTimerLoop();
+              playBeep(980, 0.35);
+              toast(state.lang === 'bn' ? 'সময় শেষ! পরবর্তী সেটের জন্য প্রস্তুত হোন।' : 'Time complete! Ready for next set.');
+            }
+          }
+          updateTimerDom();
+        }, 60);
+        updateTimerDom();
+      }
+
+      // Auto-Shuffling Quote Deck (No manual shuffle button)
+      let quoteDeck = Array.from({ length: QUOTES.length }, (_, i) => i);
+      for (let i = quoteDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [quoteDeck[i], quoteDeck[j]] = [quoteDeck[j], quoteDeck[i]];
+      }
+      let quotePos = 0;
+      let lastRenderedQuoteKey = '';
+      function renderQuoteBanner() {
+        const box = document.getElementById('quote-container');
+        if (!box) return;
+        const key = `${state.onboarded}|${state.lang}|${quotePos}`;
+        if (key === lastRenderedQuoteKey) return;
+        lastRenderedQuoteKey = key;
+        if (!state.onboarded) { box.innerHTML = ''; return; }
+        const q = QUOTES[quoteDeck[quotePos]];
+        const bn = state.lang === 'bn';
+        box.innerHTML = `
+          <div class="quote-bar">
+            <div class="quote-progress" id="quote-progress"></div>
+            <div style="font-family:var(--font-serif);font-size:0.96rem;font-weight:600;">"${esc(bn ? q.bn : q.en)}"</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span class="muted" style="font-size:0.74rem;">— ${esc(q.author)}</span>
+              <span class="badge badge-crimson">${bn ? 'ব্যক্তিগত · অফলাইন' : 'PERSONAL · OFFLINE'}</span>
+            </div>
+          </div>`;
+      }
+      setInterval(() => {
+        if (document.hidden || !state.onboarded) return;
+        quotePos = (quotePos + 1) % quoteDeck.length;
+        renderQuoteBanner();
+      }, 12000);
+
+      function getCompletedCount() { return DAYS_21.filter((d) => !!state.completedDays[d.day]).length; }
+      function getHeightCm() {
+        const ft = Math.max(3, Math.min(8, Number(state.bmi.heightFt) || 5));
+        const inch = Math.max(0, Math.min(11.5, Number(state.bmi.heightIn) || 0));
+        return Math.round(((ft * 12) + inch) * 2.54);
+      }
+      function computeBmi() {
+        const ft = Math.max(3, Math.min(8, Number(state.bmi.heightFt) || 5));
+        const inch = Math.max(0, Math.min(11.5, Number(state.bmi.heightIn) || 0));
+        const hM = Math.max(1.0, ((ft * 12) + inch) * 0.0254);
+        const w = Math.max(25, Number(state.bmi.weightKg) || 62);
+        return +(w / (hM * hM)).toFixed(1);
+      }
+      function getDailyLog(dayNum) {
+        const base = state.dailyLogs[dayNum] || {};
+        return {
+          run400: base.run400 || '',
+          pushups: base.pushups || '',
+          rope: base.rope || '',
+          duration: base.duration || '',
+          note: base.note !== undefined ? base.note : (state.dayNotes[dayNum] || '')
+        };
+      }
+
+      // 3-Step Onboarding Wizard (matching Campaign)
+      function renderWizardView() {
+        const bn = state.lang === 'bn';
+        const step = state.wizardStep || 1;
+        return `
+          <section class="card card-ornate" style="max-width:560px;margin:20px auto;width:100%;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="kicker">IRON DRILL · STEP ${step} / 3</span>
+              <div style="display:flex;gap:6px;">
+                ${[1,2,3].map((n) => `<span class="badge ${step === n ? 'badge-crimson' : ''}">${n}</span>`).join('')}
+              </div>
+            </div>
+
+            ${step === 1 ? `
+              <h1 class="title-lg">${bn ? 'ক্যাডেট পরিচয়' : 'Cadet Identity'}</h1>
+              <div class="grid-2">
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="wiz-name">${bn ? 'নাম' : 'First Name'}</label>
+                  <input id="wiz-name" class="input" type="text" value="${esc(state.profile.firstName)}" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="wiz-callsign">${bn ? 'কলসাইন (ঐচ্ছিক)' : 'Callsign (Optional)'}</label>
+                  <input id="wiz-callsign" class="input" type="text" value="${esc(state.profile.callsign)}" />
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-primary" id="btn-wiz-next">${bn ? 'পরবর্তী →' : 'Next →'}</button>
+              </div>
+            ` : step === 2 ? `
+              <h1 class="title-lg">${bn ? 'প্রস্তুতির স্তর ও BMI' : 'Training Plan & BMI'}</h1>
+              <div class="grid-2">
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="wiz-plan">${bn ? 'প্ল্যান নির্বাচন' : 'Plan Track'}</label>
+                  <select id="wiz-plan" class="input">
+                    <option value="solid_21" ${state.profile.plan === 'solid_21' ? 'selected' : ''}>${bn ? 'আদর্শ প্ল্যান (২১ দিন · জিরো থেকে)' : 'Solid Plan (21 Days · Full)'}</option>
+                    <option value="crash_14" ${state.profile.plan === 'crash_14' ? 'selected' : ''}>${bn ? 'ক্র্যাশ প্ল্যান (১৪ দিন · ন্যূনতম)' : 'Crash Plan (14 Days · Minimum)'}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="wiz-date">${bn ? 'ফিজিক্যাল পরীক্ষার তারিখ' : 'Physical Exam Date'}</label>
+                  <input id="wiz-date" class="input mono" type="date" value="${esc(state.profile.examDate)}" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;">${bn ? 'উচ্চতা (ফুট ও ইঞ্চি)' : 'Height (ft & in)'}</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <input id="wiz-h-ft" class="input mono" type="number" min="4" max="7" step="1" value="${esc(state.bmi.heightFt)}" placeholder="ft" aria-label="Height feet" />
+                    <input id="wiz-h-in" class="input mono" type="number" min="0" max="11.5" step="0.5" value="${esc(state.bmi.heightIn)}" placeholder="in" aria-label="Height inches" />
+                  </div>
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="wiz-w">${bn ? 'ওজন (কেজি)' : 'Weight (kg)'}</label>
+                  <input id="wiz-w" class="input mono" type="number" min="35" max="150" value="${esc(state.bmi.weightKg)}" />
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <button type="button" class="btn" id="btn-wiz-back">${bn ? '← পূর্ববর্তী' : '← Back'}</button>
+                <button type="button" class="btn btn-primary" id="btn-wiz-next">${bn ? 'পরবর্তী →' : 'Next →'}</button>
+              </div>
+            ` : `
+              <h1 class="title-lg">${bn ? 'থিম ও ভাষা' : 'Theme & Language'}</h1>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-sm ${state.lang === 'bn' ? 'btn-primary' : ''}" data-wiz-lang="bn">বাংলা</button>
+                <button type="button" class="btn btn-sm ${state.lang === 'en' ? 'btn-primary' : ''}" data-wiz-lang="en">English</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+                ${Object.keys(THEMES).map((k) => {
+                  const th = THEMES[k];
+                  return `<button type="button" class="btn btn-sm ${state.theme === k ? 'btn-primary' : ''}" data-wiz-theme="${k}">${getIconSvg(th.icon, 15)} ${esc(bn ? th.bn : th.en)}</button>`;
+                }).join('')}
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                <button type="button" class="btn" id="btn-wiz-back">${bn ? '← পূর্ববর্তী' : '← Back'}</button>
+                <button type="button" class="btn btn-primary" id="btn-wiz-launch">${bn ? 'অভিযান শুরু করুন' : 'Launch Campaign'}</button>
+              </div>
+            `}
+          </section>`;
+      }
+
+      function renderNav() {
+        const bn = state.lang === 'bn';
+        const tabs = [
+          { id: 'command', lbl: bn ? 'কমান্ড ডেক' : 'Command Deck' },
+          { id: 'tracker', lbl: bn ? '২১-দিন প্ল্যানার' : '21-Day Planner' },
+          { id: 'manuals', lbl: bn ? 'ফিল্ড ম্যানুয়াল' : 'Field Manuals' },
+          { id: 'weekly',  lbl: bn ? 'সাপ্তাহিক ও নিরাপত্তা' : 'Weekly & Safety' },
+          { id: 'gate',    lbl: bn ? 'ফিটনেস গেট ও মক' : 'Fitness Gate' }
+        ];
+        const navEl = document.getElementById('nav-bar');
+        navEl.classList.toggle('collapsed', !state.navOpen);
+        navEl.innerHTML = tabs.map((tb) =>
+          `<button type="button" class="btn ${state.activeTab === tb.id ? 'btn-primary' : ''}" data-tab="${tb.id}">${esc(tb.lbl)}</button>`
+        ).join('');
+        const activeObj = tabs.find((tb) => tb.id === state.activeTab) || tabs[0];
+        document.getElementById('master-btn-lbl').textContent = bn ? 'পার্সোনাল ফিজিক্যাল হেডকোয়ার্টার' : 'PERSONAL PHYSICAL HQ';
+        const pillEl = document.getElementById('master-active-pill');
+        if (pillEl) pillEl.textContent = activeObj.lbl;
+        const mBtn = document.getElementById('btn-personal-master');
+        if (mBtn) mBtn.setAttribute('aria-expanded', state.navOpen ? 'true' : 'false');
+        document.getElementById('master-btn-caret').textContent = state.navOpen ? '▾' : '▸';
+      }
+
+      const expandedDrills = {};
+
+      function getDrillGuide(enText) {
+        const t = String(enText || '').toLowerCase();
+        if (t.includes('warm-up')) {
+          return {
+            tagBn: '৫ মি.', tagEn: '5 min',
+            howBn: 'হালকা জগিং বা জাম্পিং জ্যাক (২ মি.), হাত-কাঁধ-কোমর ঘোরানো (১.৫ মি.), এবং আঙুল খোলা-বন্ধ ও কবজি ঘোরানো (১.৫ মি.)—গ্রিপ ও জয়েন্ট প্রস্তুত করুন।',
+            howEn: 'Light jog or jumping jacks (2 min), arm/shoulder/hip circles (1.5 min), and finger open-close plus wrist rotations (1.5 min) to prime joints and grip.',
+            cuesBn: ['হালকা ঘাম না আসা পর্যন্ত ভারী সেটে যাবেন না', 'আঙুল ও কবজি ভালোভাবে গরম করুন'],
+            cuesEn: ['Warm up until light sweat before loading grip or sprints', 'Prime fingers and wrists thoroughly'],
+            preset: 'countdown:300:5-Min Warm-up', presetLblBn: '৫ মি. টাইমার', presetLblEn: '5m Timer'
+          };
+        }
+        if (t.includes('cool-down')) {
+          return {
+            tagBn: '৩ মি.', tagEn: '3 min',
+            howBn: '১ মি. ধীরে হাঁটুন, তারপর ২ মি. হ্যামস্ট্রিং, কাফ, কাঁধ ও ফোরআর্ম হালকা স্ট্রেচিং করুন যাতে পরের দিন পেশি শক্ত না হয়ে যায়।',
+            howEn: 'Walk slowly for 1 min, then stretch hamstrings, calves, shoulders, and forearms for 2 min to prevent next-day stiffness.',
+            cuesBn: ['ঝাঁকুনি নয়, প্রতিটি স্ট্রেচ ১৫–২০ সেকেন্ড স্থির রাখুন', 'গভীর শ্বাস নিন এবং পানি পান করুন'],
+            cuesEn: ['Hold each stretch smoothly for 15–20s without bouncing', 'Breathe deeply and rehydrate'],
+            preset: 'countdown:180:3-Min Cool-down', presetLblBn: '৩ মি. টাইমার', presetLblEn: '3m Timer'
+          };
+        }
+        if (t.includes('bucket hold') || t.includes('grip hold')) {
+          return {
+            tagBn: 'গ্রিপ · ৬০সে বিরতি', tagEn: 'Grip · 60s rest',
+            howBn: 'একটি মোটা গামছা ভারী বালতি বা ব্যাগের (৮–১২ কেজি) হ্যান্ডেলে পেঁচিয়ে দুহাতে বা একহাতে শক্ত করে ধরে ৩০–৪৫+ সেকেন্ড ঝুলিয়ে রাখুন।',
+            howEn: 'Loop a thick towel through an 8–12 kg bucket or bag handle and squeeze-hold firmly for 30–45+ seconds per set (60s rest).',
+            cuesBn: ['আঙুল ও ফোরআর্ম শক্ত রাখুন—এটাই আসল দড়ির গ্রিপ তৈরি করে', 'কাঁধ ঝুলিয়ে রাখবেন না, বুক সোজা রাখুন'],
+            cuesEn: ['Crush-grip the towel—builds real rope-holding endurance', 'Keep chest tall and shoulders packed'],
+            preset: 'countdown:45:Towel Bucket Hold 45s', presetLblBn: '৪৫সে টাইমার', presetLblEn: '45s Timer'
+          };
+        }
+        if (t.includes('inverted row')) {
+          return {
+            tagBn: 'পুল · ৬০সে বিরতি', tagEn: 'Pull · 60s rest',
+            howBn: 'মজবুত টেবিল বা নিচু বারের নিচে শুয়ে প্রান্ত শক্ত করে ধরুন। শরীর মাথা থেকে গোড়ালি সোজা রেখে বুক প্রান্তের দিকে টেনে তুলুন।',
+            howEn: 'Lie under a sturdy table or low bar, grip the edge firmly, keep body straight from head to heels, and pull your chest up toward the edge (60s rest).',
+            cuesBn: ['নামার সময় ধীরে নামুন, কোমর ঝুলতে দেবেন না', 'ট্রেডমিলের সাইড হ্যান্ডেলে কখনো শরীর ঝোলাবেন না'],
+            cuesEn: ['Lower with control; do not let hips sag', 'Never hang bodyweight on treadmill side handles'],
+            preset: 'countdown:60:Inverted Row Rest 60s', presetLblBn: '৬০সে বিরতি', presetLblEn: '60s Rest'
+          };
+        }
+        if (t.includes('band row') || t.includes('band')) {
+          return {
+            tagBn: 'ব্যান্ড · ৪৫সে বিরতি', tagEn: 'Band · 45s rest',
+            howBn: 'নীল রেজিস্ট্যান্স ব্যান্ড পায়ের নিচে চেপে সোজা দাঁড়িয়ে বা বসে কনুই পিছনে টেনে Row এবং হাত ভাঁজ করে Bicep Curl করুন (৩×১৫ প্রতিটি)।',
+            howEn: 'Anchor the blue resistance band underfoot and perform controlled Rows (elbows back) and Bicep Curls for 3×15 each (45s rest).',
+            cuesBn: ['হ্যান্ডেলের পলিথিন খুলে গ্রিপ নিশ্চিত করুন', 'টানার পর ১ সেকেন্ড ধরে রেখে ধীরে ছাড়ুন'],
+            cuesEn: ['Ensure handles are polythene-free for dry grip', 'Pause 1 second at peak pull and release slowly'],
+            preset: 'countdown:45:Band Rest 45s', presetLblBn: '৪৫সে বিরতি', presetLblEn: '45s Rest'
+          };
+        }
+        if (t.includes('push-up')) {
+          return {
+            tagBn: '৪৫° কনুই', tagEn: '45° Elbows',
+            howBn: 'মাথা থেকে গোড়ালি এক সরলরেখায় রাখুন। কনুই শরীর থেকে ~৪৫° কোণে রেখে বুক মাটি থেকে ২–৩ ইঞ্চি ওপরে নামিয়ে পূর্ণাঙ্গ উঠুন।',
+            howEn: 'Keep head to heels in a straight line, elbows at ~45° from torso, lower chest to 2–3 inches above floor, and press to full lockout.',
+            cuesBn: ['ট্রেডমিলের কালো ফোম হ্যান্ডেল ব্যবহারে কবজির চাপ কমে', 'টার্গেট: পরীক্ষায় ১০+, অনুশীলনে টানা ১৫–২০টি'],
+            cuesEn: ['Use black foam handles if wrists feel strain', 'Exam minimum 10+; build to 15–20 unbroken reps'],
+            preset: 'countdown:60:Push-up Rest 60s', presetLblBn: '৬০সে বিরতি', presetLblEn: '60s Rest'
+          };
+        }
+        if (t.includes('sit-up') || t.includes('plank')) {
+          return {
+            tagBn: 'কোর · ৪৫সে বিরতি', tagEn: 'Core · 45s rest',
+            howBn: 'ট্রেডমিলের ফোম-বারে পা আটকে পিঠ সোজা রেখে Sit-up বা হাঁটু বুকের কাছে টেনে Knee Raise করুন—এটি রোপ ক্লাইম্বে হাঁটু তুলতে সাহায্য করে।',
+            howEn: 'Hook feet under the foam bar for controlled Sit-ups or drive knees to chest for Knee Raises / Planks—directly builds J-Hook knee-tuck power (45s rest).',
+            cuesBn: ['ঘাড়ে টান দেবেন না; পেটের পেশি শক্ত করে উঠুন', 'প্ল্যাঙ্কে কোমর সমান্তরাল রাখুন ও শ্বাস স্বাভাবিক রাখুন'],
+            cuesEn: ['Engage abs without pulling on your neck', 'In planks, keep hips level and breathe steadily'],
+            preset: 'countdown:45:Core Rest 45s', presetLblBn: '৪৫সে বিরতি', presetLblEn: '45s Rest'
+          };
+        }
+        if (t.includes('j-hook') || t.includes('rope')) {
+          return {
+            tagBn: 'J-Hook লক', tagEn: 'J-Hook Lock',
+            howBn: '১) লাফিয়ে উঁচুতে ধরুন → ২) হাঁটু বুকের কাছে তুলুন → ৩) ডান পায়ের ওপর দিয়ে দড়ি ঘুরিয়ে বাম পা দিয়ে চেপে লক করুন → ৪) পায়ের জোরে সোজা দাঁড়ান।',
+            howEn: '1) Jump & grab high → 2) Tuck knees to chest → 3) Wrap rope over right foot and clamp firmly with left foot → 4) Stand up with legs, then slide hands higher.',
+            cuesBn: ['শুধু হাতের জোরে টানবেন না—পা দিয়ে দাঁড়ান, ২–৩ লকেই ৩ মি. পার', 'নামার সময় কখনো পিছলে নামবেন না; হাতে-হাতে ধীরে নামুন'],
+            cuesEn: ['Stand with locked legs, not arms alone—2–3 locks clear 3m', 'Never slide down; descend slowly hand-over-hand'],
+            preset: 'countdown:60:Rope Drill Rest 60s', presetLblBn: '৬০সে বিরতি', presetLblEn: '60s Rest'
+          };
+        }
+        if (t.includes('400m') || t.includes('0.4 km') || t.includes('treadmill')) {
+          return {
+            tagBn: 'লক্ষ্য ≤ ১:৩০', tagEn: 'Target ≤ 1:30',
+            howBn: '০–১০০মি: ৮০% নিয়ন্ত্রিত স্টার্ট → ১০০–৩০০মি: ৭৫–৮০% সমান কদম (২ কদম শ্বাস / ২ কদম ছাড়া) → ৩০০–৪০০মি: ৯৫–১০০% পূর্ণ স্প্রিন্ট।',
+            howEn: '0–100m: 80% controlled start → 100–300m: 75–80% steady stride (2-step inhale / 2-step exhale) → 300–400m: 95–100% full sprint finish.',
+            cuesBn: ['ম্যানুয়াল বেল্টে সেটের মাঝে ৯০ সেকেন্ড বিশ্রাম নিন', 'প্রথম ১০০মি-এ অতিরিক্ত জোরে দৌড়ালে শেষ ১০০মি-এ পা ভারী হয়ে যাবে'],
+            cuesEn: ['Take 90s rest between treadmill 0.4 km sets', 'Avoid sprinting the first 100m or legs will lock up late'],
+            preset: 'stopwatch:0:400m Run Stopwatch', presetLblBn: '৪০০মি স্টপওয়াচ', presetLblEn: '400m Stopwatch'
+          };
+        }
+        if (t.includes('test') || t.includes('mock')) {
+          return {
+            tagBn: 'চেকপয়েন্ট', tagEn: 'Checkpoint',
+            howBn: 'পরীক্ষার মতো করে ৪০০মি টাইম, টানা নিখুঁত পুশ-আপ এবং গ্রিপ হোল্ড / ৩মি রোপ ক্লাইম্ব মাপুন ও নিচের দৈনিক তথ্য ইনপুটে স্কোর সেভ করুন।',
+            howEn: 'Run exam-style timing for 400m, max unbroken clean push-ups, and grip hold / 3m rope climb, then log your exact numbers in Daily Info below.',
+            cuesBn: ['ইভেন্টের মাঝে ৫ মিনিট বিশ্রাম নিন', 'প্রতি সপ্তাহে আগের স্কোরের সাথে তুলনা করুন'],
+            cuesEn: ['Take 5 minutes recovery between test events', 'Compare against your previous week’s log'],
+            preset: 'stopwatch:0:Mock Test Stopwatch', presetLblBn: 'স্টপওয়াচ', presetLblEn: 'Stopwatch'
+          };
+        }
+        return {
+          tagBn: 'রিকভারি', tagEn: 'Recovery',
+          howBn: 'পেশি শক্ত ও মজবুত হয় বিশ্রামের সময়। হালকা হাঁটা, স্ট্রেচিং, পর্যাপ্ত পানি ও ৭ ঘণ্টা গভীর ঘুম নিশ্চিত করুন।',
+          howEn: 'Strength adapts during recovery. Keep movement light with easy walking, gentle stretching, full hydration, and 7 hours of sleep.',
+          cuesBn: ['কাঁধ, কনুই বা কবজিতে তীক্ষ্ণ ব্যথা থাকলে অতিরিক্ত চাপ দেবেন না', 'পরবর্তী ড্রিল দিনের জন্য সম্পূর্ণ ফ্রেশ থাকুন'],
+          cuesEn: ['Respect any sharp shoulder, elbow, or wrist soreness', 'Stay fresh for the next active drill day'],
+          preset: '', presetLblBn: '', presetLblEn: ''
+        };
+      }
+
+      function renderCommandView() {
+        const bn = state.lang === 'bn';
+        const doneCount = getCompletedCount();
+        const totalTarget = state.profile.plan === 'crash_14' ? 14 : 21;
+        const pct = Math.min(100, Math.round((doneCount / totalTarget) * 100));
+        const dayObj = DAYS_21.find((d) => d.day === state.selectedDay) || DAYS_21[0];
+        const isDayDone = !!state.completedDays[dayObj.day];
+        const tasks = bn ? dayObj.tasksBn : dayObj.tasksEn;
+        const checkedSet = state.taskChecks[dayObj.day] || {};
+
+        return `
+          <section class="kpi-grid">
+            <div class="kpi-box"><span class="kpi-val">3m</span><span class="kpi-lbl">${bn ? 'রোপ ক্লাইম্ব (J-Hook)' : 'Rope Climb (J-Hook)'}</span></div>
+            <div class="kpi-box"><span class="kpi-val">&le; 1:30</span><span class="kpi-lbl">${bn ? '৪০০ মিটার দৌড়' : '400m Run Target'}</span></div>
+            <div class="kpi-box"><span class="kpi-val">10+ (15)</span><span class="kpi-lbl">${bn ? 'নিখুঁত পুশ-আপ' : 'Clean Push-ups'}</span></div>
+            <div class="kpi-box"><span class="kpi-val">${doneCount}/${totalTarget}</span><span class="kpi-lbl">${bn ? 'অভিযান অগ্রগতি' : 'Campaign Progress'} (${pct}%)</span></div>
+          </section>
+
+          <section class="card card-ornate">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div class="kicker">${bn ? `দিন ${dayObj.day} / ২১ · ${dayObj.rest ? 'বিশ্রাম ও রিকভারি' : 'সক্রিয় ফিজিক্যাল ড্রিল'}` : `DAY ${dayObj.day} / 21 · ${dayObj.rest ? 'REST & RECOVERY' : 'ACTIVE PHYSICAL DRILL'}`}</div>
+                <h1 class="title-lg" style="margin-top:3px;">${esc(bn ? dayObj.modBn : dayObj.modEn)}</h1>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                ${dayObj.checkpoint === 'min' ? `<span class="badge badge-amber">${bn ? '১৪-দিন চেকপয়েন্ট' : 'DAY-14 CHECKPOINT'}</span>` : ''}
+                ${dayObj.checkpoint === 'final' ? `<span class="badge badge-crimson">${bn ? 'চূড়ান্ত ফিটনেস গেট' : 'FINAL FITNESS GATE'}</span>` : ''}
+                <button type="button" class="btn btn-sm ${isDayDone ? 'btn-primary' : ''}" data-toggle-day="${dayObj.day}">${isDayDone ? (bn ? 'সম্পন্ন ✓' : 'Completed ✓') : (bn ? 'দিন সম্পন্ন করুন' : 'Mark Day Done')}</button>
+              </div>
+            </div>
+
+            <div class="day-pill-grid">
+              ${DAYS_21.map((d) => {
+                const cls = ['day-pill'];
+                if (d.day === state.selectedDay) cls.push('selected');
+                if (state.completedDays[d.day]) cls.push('done');
+                if (d.rest) cls.push('rest');
+                return `<button type="button" class="${cls.join(' ')}" data-select-day="${d.day}">D${d.day}${d.checkpoint === 'min' || d.checkpoint === 'final' ? '*' : ''}</button>`;
+              }).join('')}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+              <span class="kicker">${bn ? 'আজকের ব্যায়াম ও চেকলিস্ট (ট্যাপ করে নিয়ম দেখুন)' : 'TODAY’S DRILLS & CHECKLIST (TAP TO EXPAND DETAILS)'}</span>
+              <button type="button" class="btn btn-sm" id="btn-toggle-all-drills" style="padding:4px 9px;font-size:0.72rem;">${tasks.every((_, idx) => !!expandedDrills[`${dayObj.day}:${idx}`]) ? (bn ? 'সব গুটিয়ে রাখুন' : 'Collapse All') : (bn ? 'সব বিস্তারিত দেখুন' : 'Expand All')}</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${tasks.map((txt, idx) => {
+                const key = `${dayObj.day}:${idx}`;
+                const c = !!checkedSet[idx];
+                const isOpen = !!expandedDrills[key];
+                const guide = getDrillGuide(dayObj.tasksEn[idx]);
+                const cues = bn ? guide.cuesBn : guide.cuesEn;
+                return `
+                  <div class="drill-acc ${isOpen ? 'open' : ''} ${c ? 'done-row' : ''}">
+                    <div class="drill-head">
+                      <button type="button" class="check-btn ${c ? 'done' : ''}" data-toggle-task="${key}" aria-label="Toggle task">
+                        ${c ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                      </button>
+                      <button type="button" class="drill-toggle-btn" data-expand-drill="${key}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                        <span style="${c ? 'text-decoration:line-through;opacity:0.6;' : ''}">${esc(txt)}</span>
+                        <span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
+                          <span class="badge badge-amber" style="font-size:0.66rem;padding:2px 7px;">${esc(bn ? guide.tagBn : guide.tagEn)}</span>
+                          <span class="mono muted" style="font-size:0.8rem;">${isOpen ? '▾' : '▸'}</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class="drill-body">
+                      <div style="color:var(--text);line-height:1.48;">
+                        <strong style="color:var(--primary);">${bn ? 'করার নিয়ম:' : 'How to do it:'}</strong> ${esc(bn ? guide.howBn : guide.howEn)}
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:4px;">
+                        ${cues.map((cue) => `
+                          <div class="drill-cue">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>${esc(cue)}</span>
+                          </div>`).join('')}
+                      </div>
+                      ${guide.preset ? `
+                        <div style="display:flex;gap:8px;align-items:center;padding-top:2px;">
+                          <button type="button" class="btn btn-sm" data-preset="${esc(guide.preset)}" style="padding:4px 9px;font-size:0.72rem;">${esc(bn ? guide.presetLblBn : guide.presetLblEn)}</button>
+                        </div>` : ''}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="kicker">${bn ? `দিন ${dayObj.day} — দৈনিক তথ্য ইনপুট (DAILY INFO)` : `DAY ${dayObj.day} — DAILY INFO LOG`}</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-day-note">${bn ? 'দৈনিক তথ্য সেভ' : 'Save Daily Info'}</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">
+                <div>
+                  <label class="muted" style="font-size:0.7rem;" for="inp-day-run">${bn ? '৪০০মি দৌড়' : '400m Time'}</label>
+                  <input id="inp-day-run" class="input mono" type="text" data-daily-field="run400" value="${esc(getDailyLog(dayObj.day).run400)}" placeholder="1:32" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.7rem;" for="inp-day-push">${bn ? 'পুশ-আপ (সংখ্যা)' : 'Push-ups'}</label>
+                  <input id="inp-day-push" class="input mono" type="number" min="0" max="150" data-daily-field="pushups" value="${esc(getDailyLog(dayObj.day).pushups)}" placeholder="15" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.7rem;" for="inp-day-rope">${bn ? 'গ্রিপ / রোপ' : 'Grip / Rope'}</label>
+                  <input id="inp-day-rope" class="input mono" type="text" data-daily-field="rope" value="${esc(getDailyLog(dayObj.day).rope)}" placeholder="${bn ? '৪৫সে / ৩মি' : '45s / 3m'}" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.7rem;" for="inp-day-dur">${bn ? 'সময় (মিনিট)' : 'Duration (min)'}</label>
+                  <input id="inp-day-dur" class="input mono" type="number" min="0" max="180" data-daily-field="duration" value="${esc(getDailyLog(dayObj.day).duration)}" placeholder="30" />
+                </div>
+              </div>
+              <input id="inp-day-note" class="input" type="text" data-daily-field="note" value="${esc(getDailyLog(dayObj.day).note)}" placeholder="${bn ? 'আজকের শারীরিক অবস্থা, ব্যথা বা বিশেষ নোট...' : 'Daily condition, soreness, or field note...'}" />
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="kicker">${bn ? 'ড্রিল টাইমার ও ৪০০মি স্টপওয়াচ' : 'DRILL TIMER & 400M STOPWATCH'}</span>
+                <button type="button" class="btn btn-sm" id="btn-sound-toggle">${state.soundOn ? (bn ? 'বিপ: চালু' : 'Beep: ON') : (bn ? 'বিপ: বন্ধ' : 'Beep: OFF')}</button>
+              </div>
+              <div class="muted mono" id="drill-timer-lbl" style="font-size:0.74rem;text-align:center;">${esc(timer.label)}</div>
+              <div class="timer-display" id="drill-timer-val">${fmtTimer()}</div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btn-timer-toggle">${timer.running ? (bn ? 'বিরতি' : 'Pause') : (bn ? 'শুরু' : 'Start')}</button>
+                <button type="button" class="btn" id="btn-timer-regroup">${bn ? '+১৫সে রিগ্রুপ' : '+15s Regroup'}</button>
+                <button type="button" class="btn" id="btn-timer-reset">${bn ? 'রিসেট' : 'Reset'}</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-top:6px;border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-sm" data-preset="countdown:30:Bucket Hold 30s">30s Hold</button>
+                <button type="button" class="btn btn-sm" data-preset="countdown:45:Hold / Rest 45s">45s</button>
+                <button type="button" class="btn btn-sm" data-preset="countdown:60:Hold / Rest 60s">60s</button>
+                <button type="button" class="btn btn-sm" data-preset="countdown:90:Run Rest 90s">90s Rest</button>
+                <button type="button" class="btn btn-sm" data-preset="countdown:300:5-Min Warm-up">5m Warm-up</button>
+                <button type="button" class="btn btn-sm" data-preset="stopwatch:0:400m Run Stopwatch">400m Stopwatch</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">${bn ? 'শূন্য-ইনজুরি সতর্কতা (প্রতিদিন মনে রাখুন)' : 'ZERO-INJURY PROTOCOL (DAILY GUARD)'}</span>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;">
+                <div class="row-item" style="align-items:flex-start;">
+                  <span><strong style="color:var(--primary);">${bn ? 'ট্রেডমিল ও ফ্যান হুক:' : 'Treadmill & Ceiling Hook:'}</strong> ${bn ? 'হ্যান্ডেলের পলিথিন খুলে ফেলুন। সাইড হ্যান্ডেল বা ফ্যানের হুকে কখনো শরীর ঝোলাবেন না।' : 'Remove polythene from handles. Never hang bodyweight on treadmill side handles or ceiling fan hooks.'}</span>
+                </div>
+                <div class="row-item" style="align-items:flex-start;">
+                  <span><strong style="color:var(--primary);">${bn ? 'রোপ বার্ন প্রতিরোধ:' : 'No Sliding Down:'}</strong> ${bn ? 'দড়ি থেকে নামার সময় কখনো পিছলে নামবেন না; সর্বদা হাতে-হাতে ধীরে নামুন।' : 'Never slide down the rope (causes deep rope burns); always descend slowly hand-over-hand.'}</span>
+                </div>
+                <div class="row-item" style="align-items:flex-start;">
+                  <span><strong style="color:var(--primary);">${bn ? 'তীক্ষ্ণ ব্যথায় বিরতি:' : 'Stop on Sharp Pain:'}</strong> ${bn ? 'পেশি-টান স্বাভাবিক, কিন্তু কাঁধ, কনুই বা কবজিতে তীক্ষ্ণ ব্যথা হলে ১–২ দিন বিশ্রাম নিন।' : 'Muscle soreness is normal, but stop for 1–2 days if you feel sharp pain in shoulders, elbows, or wrists.'}</span>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderTrackerView() {
+        const bn = state.lang === 'bn';
+        const doneCount = getCompletedCount();
+        const pct = Math.round((doneCount / 21) * 100);
+        const f = state.trackerFilter || 'all';
+        const filtered = DAYS_21.filter((d) => f === 'active' ? !d.rest : f === 'rest' ? d.rest : f === 'check' ? !!d.checkpoint : true);
+
+        return `
+          <section class="card card-ornate">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div class="kicker">${bn ? '২১ দিনের (৩ সপ্তাহ) পূর্ণাঙ্গ ডে-বাই-ডে ট্র্যাকার' : '21-DAY (3-WEEK) DAY-BY-DAY CAMPAIGN PLANNER'}</div>
+                <h2 class="title-lg" style="margin-top:3px;">${doneCount} / 21 ${bn ? 'দিন সম্পন্ন' : 'Days Completed'} (${pct}%)</h2>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ${f === 'all' ? 'btn-primary' : ''}" data-tfilter="all">${bn ? 'সব (২১)' : 'All (21)'}</button>
+                <button type="button" class="btn btn-sm ${f === 'active' ? 'btn-primary' : ''}" data-tfilter="active">${bn ? 'অনুশীলন' : 'Drills'}</button>
+                <button type="button" class="btn btn-sm ${f === 'rest' ? 'btn-primary' : ''}" data-tfilter="rest">${bn ? 'বিশ্রাম' : 'Rest'}</button>
+                <button type="button" class="btn btn-sm ${f === 'check' ? 'btn-primary' : ''}" data-tfilter="check">${bn ? 'চেকপয়েন্ট' : 'Checkpoints'}</button>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <p class="muted" style="font-size:0.8rem;">${bn ? 'ন্যূনতম ১৪-দিনের চেকপয়েন্ট: দিন ১৪-র মধ্যে ৪০০ মি. দৌড়, ১০টি পুশ-আপ ও ৪০+ সেকেন্ড গ্রিপ হোল্ড তৈরি হয়ে যাবে; দিন ১৫–২১ হলো স্পিড ও আত্মবিশ্বাস পাকা করার ধাপ।' : 'Day-14 Minimum Checkpoint builds 400m run, 10+ push-ups, and 40s+ grip hold; Days 15–21 lock in speed and confidence.'}</p>
+          </section>
+
+          <section class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap" style="border:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:72px;">${bn ? 'দিন' : 'Day'}</th>
+                    <th style="width:140px;">${bn ? 'মডিউল' : 'Module'}</th>
+                    <th>${bn ? 'আজকের নির্দিষ্ট টার্গেট' : 'Daily Target'}</th>
+                    <th style="width:160px;">${bn ? 'স্কোর / নোট' : 'Score / Note'}</th>
+                    <th style="width:74px;text-align:center;">${bn ? 'সম্পন্ন' : 'Done'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map((d) => {
+                    const done = !!state.completedDays[d.day];
+                    const list = bn ? d.tasksBn : d.tasksEn;
+                    const summary = list.filter((_, i, arr) => d.rest || (i > 0 && i < arr.length - (d.tasksBn[d.tasksBn.length - 1].includes('কুল-ডাউন') ? 1 : 0))).join(' • ');
+                    return `
+                      <tr style="${d.checkpoint ? 'background:var(--primary-soft);' : ''}">
+                        <td class="mono" style="font-weight:700;">
+                          <button type="button" class="btn btn-sm" data-jump-day="${d.day}" style="padding:3px 7px;">D${d.day}${d.checkpoint === 'min' || d.checkpoint === 'final' ? '*' : ''}</button>
+                        </td>
+                        <td style="font-weight:700;">${esc(bn ? d.modBn : d.modEn)}</td>
+                        <td style="font-size:0.8rem;">${esc(summary)}</td>
+                        <td>
+                          ${(() => {
+                            const dl = getDailyLog(d.day);
+                            const chips = [];
+                            if (dl.run400) chips.push(`400m:${dl.run400}`);
+                            if (dl.pushups) chips.push(`P:${dl.pushups}`);
+                            if (dl.rope) chips.push(`R:${dl.rope}`);
+                            if (dl.duration) chips.push(`${dl.duration}m`);
+                            return (chips.length ? `<div class="mono muted" style="font-size:0.68rem;margin-bottom:3px;">${esc(chips.join(' · '))}</div>` : '') +
+                              `<input class="input" type="text" data-inline-note="${d.day}" value="${esc(dl.note)}" placeholder="—" style="padding:5px 7px;font-size:0.76rem;" />`;
+                          })()}
+                        </td>
+                        <td style="text-align:center;">
+                          <button type="button" class="check-btn ${done ? 'done' : ''}" data-toggle-day="${d.day}" aria-label="Mark Day ${d.day}">
+                            ${done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                          </button>
+                        </td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>`;
+      }
+
+      function renderManualsView() {
+        const bn = state.lang === 'bn';
+        return `
+          <section class="card card-ornate">
+            <span class="kicker">${bn ? '৩ মিটার রোপ ক্লাইম্বিং মাস্টার গাইড' : '3M ROPE CLIMBING MASTER GUIDE'}</span>
+            <h2 class="title-lg">${bn ? '৪-ধাপে J-Hook ফুট-লক কৌশল' : '4-Step J-Hook Foot-Lock Technique'}</h2>
+            <p class="muted" style="font-size:0.84rem;">${bn ? 'মূল সূত্র: ৯০% পরীক্ষার্থী শুধু হাতের জোরে উঠতে গিয়ে অর্ধপথে আটকে যায়। J-Hook পদ্ধতিতে পা দিয়ে দড়ি লক করে পায়ের জোরে দাঁড়াতে হয়—হাত শুধু ব্যালেন্স ধরে। ৩ মিটার উঠতে মাত্র ২–৩ বার লক করলেই যথেষ্ট।' : 'Core rule: 90% fail by pulling with arms alone. Lock the rope with your feet and stand up with leg power—your arms only hold balance. Just 2–3 locks clear 3 meters.'}</p>
+
+            <div class="grid-2" style="align-items:center;">
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:0.83rem;">
+                <div class="row-item"><span><strong>1. ${bn ? 'উঁচু গ্রিপ (Jump & Grab):' : 'Jump & Grab:'}</strong> ${bn ? 'লাফিয়ে যতটা উঁচুতে সম্ভব দুহাতে দড়ি ধরুন (প্রথম ১.৫ মিটার এমনিই কমে যায়!)।' : 'Jump and grab as high as possible with both hands (cuts the first 1.5m immediately).'}</span></div>
+                <div class="row-item"><span><strong>2. ${bn ? 'হাঁটু তোলা (Tuck Knees):' : 'Tuck Knees:'}</strong> ${bn ? 'দুহাতে ঝুলে হাঁটু বুকের কাছে টেনে তুলুন।' : 'Hang from both hands and pull your knees high toward your chest.'}</span></div>
+                <div class="row-item"><span><strong>3. ${bn ? 'ফুট-লক (J-Hook Clamp):' : 'J-Hook Foot-Lock:'}</strong> ${bn ? 'ডান পায়ের ভেতরের দিক দিয়ে দড়িটি পায়ের পাতার ওপর দিয়ে ঘুরিয়ে নিন, তারপর বাম পায়ের পাতা দিয়ে দড়িটি ডান পায়ের ওপর শক্ত করে চেপে ধরুন।' : 'Wrap rope inside right leg across top of right foot, then clamp firmly down with left foot.'}</span></div>
+                <div class="row-item"><span><strong>4. ${bn ? 'পা সোজা করে দাঁড়ানো (Stand Up):' : 'Stand Up:'}</strong> ${bn ? 'হাত দিয়ে টানবেন না—লক করা পা সোজা করে দাঁড়ান। হাত ওপরে সরিয়ে ধাপ ২–৪ পুনরাবৃত্তি করুন।' : 'Do not pull with arms—straighten locked legs to stand, reach hands higher, repeat steps 2–4.'}</span></div>
+              </div>
+
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;text-align:center;">
+                <svg viewBox="0 0 260 220" width="100%" style="max-width:280px;height:auto;display:block;margin:0 auto;">
+                  <rect x="8" y="8" width="244" height="204" rx="12" fill="none" stroke="var(--border)" stroke-width="1"/>
+                  <line x1="130" y1="18" x2="130" y2="202" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="112" y="34" width="36" height="14" rx="7" fill="var(--primary)"/>
+                  <text x="156" y="45" fill="var(--text)" font-size="10" font-family="sans-serif">1. High Grip</text>
+                  <line x1="84" y1="128" x2="84" y2="76" stroke="var(--primary)" stroke-width="2"/>
+                  <polygon points="84,68 79,78 89,78" fill="var(--primary)"/>
+                  <text x="18" y="102" fill="var(--muted)" font-size="10" font-family="sans-serif">2. Tuck Knees</text>
+                  <rect x="94" y="142" width="34" height="13" rx="6" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8"/>
+                  <rect x="128" y="136" width="36" height="13" rx="6" fill="var(--primary-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+                  <text x="142" y="169" fill="var(--text)" font-size="10" font-family="sans-serif">3. Clamp J-Hook</text>
+                  <text x="20" y="192" fill="var(--emerald)" font-size="10" font-weight="bold" font-family="sans-serif">4. Stand Up With Legs</text>
+                </svg>
+                <div class="muted" style="font-size:0.74rem;margin-top:6px;">${bn ? 'বাস্তব ড্রিল: পরীক্ষার আগে ২–৩ দিন আসল দড়িতে J-Hook প্র্যাকটিস করলে ৩ মি. উঠতে ৫–৮ সেকেন্ড লাগে।' : 'Real Drill Tip: Practice 2–3 days on a real rope before the exam; once locked, 3m takes only 5–8 seconds.'}</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="kicker">${bn ? '৪-ইন-১ ট্রেডমিল ও বাসায় রোপ শক্তি তৈরির ৫টি ব্যায়াম' : '5 HOME ROPE-STRENGTH EXERCISES (4-IN-1 TREADMILL)'}</span>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${bn ? 'ব্যায়াম' : 'Exercise'}</th>
+                    <th>${bn ? 'সঠিক নিয়ম' : 'Execution'}</th>
+                    <th>${bn ? 'সেট × রেপ' : 'Sets × Reps'}</th>
+                    <th>${bn ? 'সপ্তাহে প্রোগ্রেশন' : 'Progression'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ROPE_EXERCISES.map((ex) => `
+                    <tr>
+                      <td><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.74rem;">${esc(bn ? ex.subBn : ex.subEn)}</div></td>
+                      <td>${esc(bn ? ex.howBn : ex.howEn)}</td>
+                      <td class="mono" style="white-space:nowrap;">${esc(ex.sets)}</td>
+                      <td>${esc(bn ? ex.progBn : ex.progEn)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card">
+              <span class="kicker">${bn ? '১০+ পুশ-আপ মাস্টার গাইড (লক্ষ্য ১৫–২০)' : '10+ PUSH-UP MASTER GUIDE (TARGET 15–20)'}</span>
+              <div style="font-size:0.82rem;display:flex;flex-direction:column;gap:6px;">
+                <div class="row-item"><span><strong>${bn ? 'সরলরেখা:' : 'Straight Line:'}</strong> ${bn ? 'মাথা থেকে গোড়ালি এক সরলরেখায় (কোমর ঝোলা বা উঁচু নয়)।' : 'Head to heels in one straight line (no sagging or piking hips).'}</span></div>
+                <div class="row-item"><span><strong>${bn ? '৪৫° কনুই:' : '45° Elbows:'}</strong> ${bn ? 'কনুই শরীর থেকে ~৪৫° কোণে (একদম T-আকারে নয়)।' : 'Elbows at ~45° from torso (never flared into a wide T).'}</span></div>
+                <div class="row-item"><span><strong>${bn ? 'গভীরতা ও হ্যান্ডেল:' : 'Depth & Handles:'}</strong> ${bn ? 'বুক মাটি থেকে ২–৩ ইঞ্চি ওপরে; ট্রেডমিলের কালো ফোম হ্যান্ডেল কবজির চাপ কমায়।' : 'Chest 2–3 inches above floor; black foam handles reduce wrist strain.'}</span></div>
+                <div class="row-item" style="border-color:var(--border-strong);"><span><strong>${bn ? '৩-ধাপ প্রোগ্রেশন:' : '3-Step Progression:'}</strong> ${bn ? 'দিন ১–৫: Incline (৩×১২) → দিন ৬–১০: Knee (৩×১২ + ২ পূর্ণাঙ্গ) → দিন ১১–২১: পূর্ণাঙ্গ (৩×সর্বোচ্চ, লক্ষ্য ১৫+)।' : 'Days 1–5: Incline 3×12 → Days 6–10: Knee 3×12 + 2 full → Days 11–21: Full 3×Max (target 15+).'}</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">${bn ? '৪০০ মিটার দৌড়ের কৌশল (টার্গেট ≤ ১:৩০)' : '400M RUN PACING STRATEGY (TARGET ≤ 1:30)'}</span>
+              <div style="font-size:0.82rem;display:flex;flex-direction:column;gap:6px;">
+                <div class="row-item"><strong>0 – 100m</strong><span class="badge badge-amber">80%</span><span>${bn ? 'নিয়ন্ত্রিত স্টার্ট, কাঁধ শিথিল' : 'Controlled start, loose shoulders'}</span></div>
+                <div class="row-item"><strong>100 – 300m</strong><span class="badge badge-emerald">75–80%</span><span>${bn ? 'সমান কদম, ২ কদম শ্বাস নেওয়া / ২ কদম ছাড়া' : 'Even stride, 2-step inhale / 2-step exhale'}</span></div>
+                <div class="row-item"><strong>300 – 400m</strong><span class="badge badge-crimson">95–100%</span><span>${bn ? 'শেষ বাঁক ঘুরেই পূর্ণ স্প্রিন্ট' : 'Full sprint out of final curve'}</span></div>
+                <div class="muted" style="font-size:0.78rem;margin-top:4px;">${bn ? 'ম্যানুয়াল ট্রেডমিলে: ২ মি. হাঁটার পর ০.৪ কিমি বা ২ মি. দ্রুত জগিং × ৩ সেট (বিশ্রাম ৯০ সে.) + সপ্তাহে ১–২ দিন মাঠে টাইমড ৪০০মি।' : 'Manual Treadmill: 2m walk warm-up → 0.4km (or 2m brisk jog) × 3 sets (90s rest) + 1–2 field timed 400m runs/week.'}</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card">
+              <span class="kicker">${bn ? 'অপরিহার্য ৫ মিনিটের ওয়ার্ম-আপ' : 'ESSENTIAL 5-MIN WARM-UP'}</span>
+              <div style="font-size:0.82rem;display:flex;flex-direction:column;gap:6px;">
+                <div class="row-item"><span>1. ${bn ? 'হালকা জায়গায় দৌড় / Jumping Jacks' : 'Light Jog in Place / Jumping Jacks'}</span><span class="mono">1m 30s</span></div>
+                <div class="row-item"><span>2. ${bn ? 'হাত, কাঁধ ও কবজি ঘোরানো' : 'Arm, Shoulder & Wrist Circles'}</span><span class="mono">1m 00s</span></div>
+                <div class="row-item"><span>3. ${bn ? 'কোমর ও হাঁটু ঘোরানো + ১০টি স্কোয়াট' : 'Hip/Knee Circles + 10 Light Squats'}</span><span class="mono">1m 30s</span></div>
+                <div class="row-item"><span>4. ${bn ? 'আঙুল খোলা-বন্ধ করা (৩০ বার — গ্রিপ গরম)' : 'Finger Open-Close (30 reps — grip prep)'}</span><span class="mono">1m 00s</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">${bn ? 'ব্যায়ামের পর ৩ মিনিটের কুল-ডাউন' : '3-MIN POST-DRILL COOL-DOWN'}</span>
+              <div style="font-size:0.82rem;display:flex;flex-direction:column;gap:6px;">
+                <div class="row-item"><span>1. ${bn ? 'ধীরে ২ মিনিট হাঁটুন (হৃদস্পন্দন স্বাভাবিক করতে)' : 'Walk slowly 2 min to normalize heart rate'}</span><span class="mono">2m</span></div>
+                <div class="row-item"><span>2. ${bn ? 'ফোরআর্ম, কাঁধ, বুক ও Hamstring/Calf স্ট্রেচ (১৫–২০ সে.)' : 'Stretch forearms, shoulders, chest, hamstrings/calves (15–20s)'}</span><span class="mono">1m</span></div>
+                <div class="row-item"><span>3. ${bn ? '১ গ্লাস পানি ও পর্যাপ্ত প্রোটিন (ডিম/ডাল/দুধ)' : '1 glass water + protein (egg / lentils / milk)'}</span><span class="badge badge-emerald">Fuel</span></div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderWeeklyView() {
+        const bn = state.lang === 'bn';
+        return `
+          <section class="card card-ornate">
+            <span class="kicker">${bn ? 'সাপ্তাহিক রুটিন কাঠামো (৫ দিন অনুশীলন + ২ দিন বিশ্রাম)' : 'WEEKLY STRUCTURE (5 TRAINING DAYS + 2 REST DAYS)'}</span>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:72px;">${bn ? 'দিন' : 'Day'}</th>
+                    <th style="width:190px;">${bn ? 'মূল ফোকাস' : 'Primary Focus'}</th>
+                    <th>${bn ? 'দৈনিক কাজ (মোট ২৫–৩৫ মিনিট)' : 'Daily Session (25–35 min total)'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${WEEKLY_PLAN.map((w) => `
+                    <tr>
+                      <td style="font-weight:800;color:var(--primary);">${esc(bn ? w.dBn : w.dEn)}</td>
+                      <td style="font-weight:700;">${esc(bn ? w.fBn : w.fEn)}</td>
+                      <td>${esc(bn ? w.wBn : w.wEn)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="kicker">${bn ? 'বাস্তবসম্মত সময়সীমা (TIMELINE)' : 'REALISTIC TIMELINE'}</span>
+            <div class="grid-2">
+              <div class="row-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <span class="badge badge-amber">${bn ? 'ন্যূনতম (Crash Plan) · ১৪ দিন' : 'Minimum (Crash Plan) · 14 Days'}</span>
+                <p style="font-size:0.82rem;">${bn ? 'আগে থেকেই ৫–৮টি পুশ-আপ ও হালকা দৌড়াতে পারলে J-Hook টেকনিক ও গ্রিপ স্ট্রেংথে ৩ মি. পাস করার পর্যাপ্ত প্রস্তুতি।' : 'For those who can already do 5–8 push-ups and jog lightly: sufficient to master J-Hook & grip for 3m pass.'}</p>
+              </div>
+              <div class="row-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <span class="badge badge-emerald">${bn ? 'আদর্শ (Solid Plan) · ২১–২৮ দিন' : 'Ideal (Solid Plan) · 21–28 Days'}</span>
+                <p style="font-size:0.82rem;">${bn ? 'একদম জিরো থেকে শুরু করলে কোনো ঝুঁকি ছাড়াই ৪০০ মি., ১৫+ পুশ-আপ ও সহজে ৩–৪ মি. রোপ ক্লাইম্ব।' : 'Starting from zero: builds zero-risk 400m run, 15+ push-ups, and confident 3–4m rope climb.'}</p>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function updateBmiDom() {
+        const bn = state.lang === 'bn';
+        const bmi = computeBmi();
+        const bmiPass = bmi >= 17 && bmi <= 25;
+        const g = state.gateChecks;
+        const passed = [!!g.run400, !!g.pushup15, !!g.rope3m, bmiPass].filter(Boolean).length;
+
+        const valEl = document.getElementById('bmi-live-val');
+        if (valEl) valEl.textContent = String(bmi);
+        const cmEl = document.getElementById('bmi-live-cm');
+        if (cmEl) cmEl.textContent = `${state.bmi.heightFt}'${state.bmi.heightIn}" · ${getHeightCm()} cm`;
+
+        const badgeEl = document.getElementById('bmi-live-badge');
+        if (badgeEl) {
+          badgeEl.className = `badge ${bmiPass ? 'badge-emerald' : 'badge-crimson'}`;
+          badgeEl.textContent = bmiPass ? (bn ? 'যোগ্য (১৭–২৫)' : 'IN RANGE (17–25)') : (bn ? 'সীমার বাইরে' : 'OUT OF RANGE');
+        }
+
+        const readyEl = document.getElementById('gate-ready-badge');
+        if (readyEl) {
+          readyEl.className = `badge ${passed === 4 ? 'badge-emerald' : 'badge-amber'}`;
+          readyEl.textContent = `${passed}/4 ${bn ? 'প্রস্তুত' : 'READY'}`;
+        }
+
+        const bmiLbl = document.getElementById('gate-bmi-label');
+        if (bmiLbl) {
+          bmiLbl.textContent = bn ? `BMI ১৭–২৫ এর মধ্যে (স্বয়ংক্রিয়: ${bmi})` : `BMI between 17–25 (Auto: ${bmi})`;
+        }
+
+        const bmiChk = document.getElementById('gate-bmi-check');
+        if (bmiChk) {
+          bmiChk.className = `check-btn ${bmiPass ? 'done' : ''}`;
+          bmiChk.innerHTML = bmiPass ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '';
+        }
+      }
+
+      function renderGateView() {
+        const bn = state.lang === 'bn';
+        const bmi = computeBmi();
+        const bmiPass = bmi >= 17 && bmi <= 25;
+        const g = state.gateChecks;
+        const items = [
+          { key: 'run400', bn: '৪০০ মিটার দৌড় (টার্গেট ≤ ১ মি. ৩০ সে.)', en: '400m Run (Target ≤ 1 min 30 sec)' },
+          { key: 'pushup15', bn: 'টানা ১৫+ নিখুঁত পুশ-আপ (৪৫° কনুই, সোজা পিঠ)', en: '15+ Unbroken Clean Push-ups (45° elbows, straight body)' },
+          { key: 'rope3m', bn: '৩ মিটার রোপ ক্লাইম্ব (J-Hook লকসহ, নিরাপদে নামা)', en: '3m Rope Climb (with J-Hook lock & hand-over-hand descent)' }
+        ];
+        const passed = [!!g.run400, !!g.pushup15, !!g.rope3m, bmiPass].filter(Boolean).length;
+
+        return `
+          <section class="grid-2">
+            <div class="card card-ornate">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="kicker">${bn ? 'চূড়ান্ত ফিটনেস যাচাই গেট' : 'FINAL FITNESS READINESS GATE'}</span>
+                <span id="gate-ready-badge" class="badge ${passed === 4 ? 'badge-emerald' : 'badge-amber'}">${passed}/4 ${bn ? 'প্রস্তুত' : 'READY'}</span>
+              </div>
+              <p class="muted" style="font-size:0.78rem;">${bn ? 'পরীক্ষার ২ দিন আগে থেকে ভারী ব্যায়াম বন্ধ রাখুন।' : 'Stop heavy training 2 days before the actual physical exam.'}</p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${items.map((it) => {
+                  const isOk = !!g[it.key];
+                  return `
+                    <div class="row-item" style="justify-content:flex-start;">
+                      <button type="button" class="check-btn ${isOk ? 'done' : ''}" data-toggle-gate="${it.key}" aria-label="Toggle ${it.key}">
+                        ${isOk ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                      </button>
+                      <span style="font-size:0.84rem;">${esc(bn ? it.bn : it.en)}</span>
+                    </div>`;
+                }).join('')}
+                <div class="row-item" style="justify-content:flex-start;">
+                  <span id="gate-bmi-check" class="check-btn ${bmiPass ? 'done' : ''}" style="cursor:default;" aria-hidden="true">
+                    ${bmiPass ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                  </span>
+                  <span id="gate-bmi-label" style="font-size:0.84rem;">${esc(bn ? `BMI ১৭–২৫ এর মধ্যে (স্বয়ংক্রিয়: ${bmi})` : `BMI between 17–25 (Auto: ${bmi})`)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">${bn ? 'BMI যাচাই (মেরিন ক্যাডেট সীমা: ১৭–২৫)' : 'BMI CHECKER (MARINE CADET RANGE: 17–25)'}</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;">
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="inp-bmi-ft">${bn ? 'উচ্চতা (ফুট)' : 'Height (ft)'}</label>
+                  <input id="inp-bmi-ft" class="input mono" type="number" min="4" max="7" step="1" value="${esc(state.bmi.heightFt)}" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="inp-bmi-in">${bn ? 'ইঞ্চি (in)' : 'Inches (in)'}</label>
+                  <input id="inp-bmi-in" class="input mono" type="number" min="0" max="11.5" step="0.5" value="${esc(state.bmi.heightIn)}" />
+                </div>
+                <div>
+                  <label class="muted" style="font-size:0.74rem;" for="inp-bmi-w">${bn ? 'ওজন (কেজি)' : 'Weight (kg)'}</label>
+                  <input id="inp-bmi-w" class="input mono" type="number" min="35" max="150" value="${esc(state.bmi.weightKg)}" />
+                </div>
+              </div>
+              <div class="row-item" style="margin-top:4px;">
+                <div>
+                  <div class="muted" style="font-size:0.72rem;">${bn ? 'আপনার BMI' : 'YOUR BMI'} · <span id="bmi-live-cm" class="mono">${state.bmi.heightFt}'${state.bmi.heightIn}" · ${getHeightCm()} cm</span></div>
+                  <div id="bmi-live-val" class="mono" style="font-size:1.5rem;font-weight:800;color:var(--primary);">${bmi}</div>
+                </div>
+                <span id="bmi-live-badge" class="badge ${bmiPass ? 'badge-emerald' : 'badge-crimson'}">${bmiPass ? (bn ? 'যোগ্য (১৭–২৫)' : 'IN RANGE (17–25)') : (bn ? 'সীমার বাইরে' : 'OUT OF RANGE')}</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="kicker">${bn ? 'সাপ্তাহিক মক টেস্ট লগ (শুক্রবার / দিন ৭, ১৪, ২১)' : 'MOCK PHYSICAL TEST LOG (FRIDAY / DAY 7, 14, 21)'}</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+              <input id="mk-label" class="input" type="text" placeholder="${bn ? 'টেস্টের নাম (যেমন: দিন ৭)' : 'Test Label (e.g., Day 7)'}" />
+              <input id="mk-run" class="input mono" type="text" placeholder="${bn ? '৪০০মি সময় (১:৩২)' : '400m Time (1:32)'}" />
+              <input id="mk-push" class="input mono" type="number" min="0" max="100" placeholder="${bn ? 'পুশ-আপ সংখ্যা' : 'Push-ups'}" />
+              <input id="mk-rope" class="input mono" type="text" placeholder="${bn ? 'হোল্ড সে. / রোপ ৩মি' : 'Hold sec / 3m Rope'}" />
+              <button type="button" class="btn btn-primary" id="btn-add-mock">${bn ? 'লগ সেভ করুন' : 'Log Test'}</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+              ${state.mockLogs.length === 0 ? `<p class="muted" style="font-size:0.8rem;">${bn ? 'এখনো কোনো মক টেস্ট লগ করা হয়নি।' : 'No mock physical tests logged yet.'}</p>` : state.mockLogs.map((m) => `
+                <div class="row-item" style="flex-wrap:wrap;">
+                  <div><strong>${esc(m.label)}</strong> <span class="muted mono" style="font-size:0.72rem;">· ${esc(m.date)}</span></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span class="badge badge-amber">400m: ${esc(m.run || '—')}</span>
+                    <span class="badge badge-emerald">Push: ${esc(m.push || '—')}</span>
+                    <span class="badge badge-crimson">Rope/Hold: ${esc(m.rope || '—')}</span>
+                    <button type="button" class="btn btn-sm btn-danger" data-del-mock="${esc(m.id)}" style="padding:2px 7px;">×</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>`;
+      }
+
+      function openModal(html) {
+        const bd = document.getElementById('modal-backdrop');
+        document.getElementById('modal-card').innerHTML = html;
+        bd.classList.add('open');
+      }
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      function renderThemeMenu() {
+        const bn = state.lang === 'bn';
+        document.getElementById('theme-menu-grid').innerHTML = Object.keys(THEMES).map((k) => {
+          const th = THEMES[k];
+          return `<button type="button" class="btn btn-sm ${state.theme === k ? 'btn-primary' : ''}" data-set-theme="${k}" style="justify-content:flex-start;">${getIconSvg(th.icon, 14)} ${esc(bn ? th.bn : th.en)}</button>`;
+        }).join('');
+      }
+
+      function render() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('lang', state.lang === 'bn' ? 'bn' : 'en');
+        const bn = state.lang === 'bn';
+        const th = THEMES[state.theme] || THEMES.merchant_navy;
+        document.getElementById('brand-crest').innerHTML = getIconSvg(th.icon, 20);
+        document.getElementById('hdr-sub').textContent = bn ? 'মেরিন ক্যাডেট ২০২৬–২৭ · ২১ দিনের শারীরিক অভিযান' : 'Marine Cadet 2026–27 · 21-Day Physical Campaign';
+
+        const rankBadge = document.getElementById('hdr-rank');
+        if (state.onboarded) {
+          rankBadge.style.display = 'inline-flex';
+          rankBadge.textContent = getRankTitle();
+        } else {
+          rankBadge.style.display = 'none';
+        }
+
+        renderThemeMenu();
+        renderQuoteBanner();
+
+        const masterBar = document.getElementById('master-bar');
+        const main = document.getElementById('main-view');
+        if (!state.onboarded) {
+          masterBar.style.display = 'none';
+          main.innerHTML = renderWizardView();
+          return;
+        }
+        masterBar.style.display = 'flex';
+        renderNav();
+        if (state.activeTab === 'command') main.innerHTML = renderCommandView();
+        else if (state.activeTab === 'tracker') main.innerHTML = renderTrackerView();
+        else if (state.activeTab === 'manuals') main.innerHTML = renderManualsView();
+        else if (state.activeTab === 'weekly') main.innerHTML = renderWeeklyView();
+        else main.innerHTML = renderGateView();
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') { closeModal(); return; }
+        const pop = document.getElementById('menu-popover');
+        const toggleBtn = e.target.closest('#btn-menu-toggle');
+        if (toggleBtn) { pop.classList.toggle('open'); return; }
+        if (!e.target.closest('#menu-popover') && pop.classList.contains('open')) pop.classList.remove('open');
+
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        if (btn.id === 'btn-skip-ceremony') {
+          if (cerTimer) clearTimeout(cerTimer);
+          document.getElementById('ceremony-overlay').className = '';
+          return;
+        }
+        if (btn.id === 'btn-close-modal') { closeModal(); return; }
+
+        // Onboarding Wizard
+        if (btn.id === 'btn-wiz-next') {
+          if (state.wizardStep === 1) {
+            state.profile.firstName = (document.getElementById('wiz-name')?.value || 'Commander').trim().slice(0, 32);
+            state.profile.callsign = (document.getElementById('wiz-callsign')?.value || '').trim().slice(0, 28);
+          } else if (state.wizardStep === 2) {
+            state.profile.plan = document.getElementById('wiz-plan')?.value || 'solid_21';
+            state.profile.examDate = document.getElementById('wiz-date')?.value || '2027-01-25';
+            state.bmi.heightFt = Math.max(4, Math.min(7, Math.floor(Number(document.getElementById('wiz-h-ft')?.value) || 5)));
+            const rawIn = Number(document.getElementById('wiz-h-in')?.value);
+            state.bmi.heightIn = Math.max(0, Math.min(11.5, Number.isFinite(rawIn) ? rawIn : 7));
+            state.bmi.weightKg = Math.max(35, Math.min(150, Number(document.getElementById('wiz-w')?.value) || 62));
+          }
+          state.wizardStep = Math.min(3, (state.wizardStep || 1) + 1);
+          save(); render(); return;
+        }
+        if (btn.id === 'btn-wiz-back') {
+          state.wizardStep = Math.max(1, (state.wizardStep || 1) - 1);
+          save(); render(); return;
+        }
+        const wl = btn.getAttribute('data-wiz-lang');
+        if (wl) { state.lang = wl; save(); render(); return; }
+        const wt = btn.getAttribute('data-wiz-theme');
+        if (wt && THEMES[wt]) { state.theme = wt; save(); render(); return; }
+        if (btn.id === 'btn-wiz-launch') {
+          state.onboarded = true;
+          save(); render(); triggerCeremony(); triggerMasterBtnAnim(); return;
+        }
+
+        // Topbar 3-Dot Menu
+        if (btn.id === 'btn-lang-quick') {
+          state.lang = state.lang === 'bn' ? 'en' : 'bn';
+          save(); pop.classList.remove('open'); render(); return;
+        }
+        const th = btn.getAttribute('data-set-theme');
+        if (th && THEMES[th]) {
+          state.theme = th; save(); pop.classList.remove('open'); render();
+          triggerCeremony();
+          return;
+        }
+        if (btn.id === 'btn-open-profile') {
+          pop.classList.remove('open');
+          const bn = state.lang === 'bn';
+          openModal(`
+            <div class="kicker">${bn ? 'ক্যাডেট প্রোফাইল' : 'CADET PROFILE'}</div>
+            <div class="grid-2">
+              <div><label class="muted" style="font-size:0.74rem;">${bn ? 'নাম' : 'Name'}</label><input id="prof-name" class="input" value="${esc(state.profile.firstName)}" /></div>
+              <div><label class="muted" style="font-size:0.74rem;">${bn ? 'কলসাইন' : 'Callsign'}</label><input id="prof-call" class="input" value="${esc(state.profile.callsign)}" /></div>
+              <div><label class="muted" style="font-size:0.74rem;">${bn ? 'প্ল্যান' : 'Plan'}</label><select id="prof-plan" class="input"><option value="solid_21" ${state.profile.plan === 'solid_21' ? 'selected' : ''}>Solid 21d</option><option value="crash_14" ${state.profile.plan === 'crash_14' ? 'selected' : ''}>Crash 14d</option></select></div>
+              <div><label class="muted" style="font-size:0.74rem;">${bn ? 'পরীক্ষার তারিখ' : 'Exam Date'}</label><input id="prof-date" class="input mono" type="date" value="${esc(state.profile.examDate)}" /></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-sm" id="btn-close-modal">${bn ? 'বাতিল' : 'Cancel'}</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-profile">${bn ? 'সেভ' : 'Save'}</button>
+            </div>
+          `);
+          return;
+        }
+        if (btn.id === 'btn-save-profile') {
+          state.profile.firstName = (document.getElementById('prof-name')?.value || 'Commander').trim().slice(0, 32);
+          state.profile.callsign = (document.getElementById('prof-call')?.value || '').trim().slice(0, 28);
+          state.profile.plan = document.getElementById('prof-plan')?.value || 'solid_21';
+          state.profile.examDate = document.getElementById('prof-date')?.value || '2027-01-25';
+          save(); closeModal(); render(); toast(state.lang === 'bn' ? 'প্রোফাইল আপডেট হয়েছে।' : 'Profile updated.'); return;
+        }
+        if (btn.id === 'btn-open-reset') {
+          pop.classList.remove('open');
+          const bn = state.lang === 'bn';
+          openModal(`
+            <div class="kicker">${bn ? 'অগ্রগতি রিসেট নিশ্চিত করুন' : 'CONFIRM PROGRESS RESET'}</div>
+            <p class="muted" style="font-size:0.84rem;">${bn ? 'আপনার ২১-দিনের ট্র্যাকার, নোট এবং মক টেস্ট লগ মুছে যাবে। আপনি কি নিশ্চিত?' : 'This clears your 21-day checkmarks, notes, and mock test logs. Continue?'}</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-sm" id="btn-close-modal">${bn ? 'বাতিল' : 'Cancel'}</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-reset">${bn ? 'রিসেট করুন' : 'Reset All'}</button>
+            </div>
+          `);
+          return;
+        }
+        if (btn.id === 'btn-confirm-reset') {
+          state.completedDays = {}; state.taskChecks = {}; state.dayNotes = {}; state.dailyLogs = {};
+          state.gateChecks = { run400: false, pushup15: false, rope3m: false, bmiOk: false };
+          state.mockLogs = []; state.merit = 0; state.selectedDay = 1;
+          save(); closeModal(); render();
+          toast(state.lang === 'bn' ? 'সব অগ্রগতি রিসেট হয়েছে।' : 'All progress reset.'); return;
+        }
+
+        // Master Personal Accordion
+        if (btn.id === 'btn-personal-master') {
+          state.navOpen = !state.navOpen;
+          save(); renderNav(); triggerMasterBtnAnim(); return;
+        }
+
+        const tab = btn.getAttribute('data-tab');
+        if (tab) { state.activeTab = tab; state.navOpen = false; save(); render(); return; }
+
+        const selDay = btn.getAttribute('data-select-day');
+        if (selDay) { state.selectedDay = Number(selDay); save(); render(); return; }
+
+        const jumpDay = btn.getAttribute('data-jump-day');
+        if (jumpDay) { state.selectedDay = Number(jumpDay); state.activeTab = 'command'; save(); render(); return; }
+
+        const togDay = btn.getAttribute('data-toggle-day');
+        if (togDay) {
+          const d = Number(togDay);
+          state.completedDays[d] = !state.completedDays[d];
+          if (state.completedDays[d]) { awardMerit(25); playBeep(880, 0.14); }
+          save(); render(); return;
+        }
+
+        const togTask = btn.getAttribute('data-toggle-task');
+        if (togTask) {
+          const [dStr, iStr] = togTask.split(':');
+          if (!state.taskChecks[dStr]) state.taskChecks[dStr] = {};
+          state.taskChecks[dStr][iStr] = !state.taskChecks[dStr][iStr];
+          save(); render(); return;
+        }
+
+        const expDrill = btn.getAttribute('data-expand-drill');
+        if (expDrill) {
+          expandedDrills[expDrill] = !expandedDrills[expDrill];
+          if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const pop = document.getElementById('menu-popover');
+        if (pop && !document.getElementById('btn-pwa-install')) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.id = 'btn-pwa-install';
+          b.className = 'menu-item';
+          b.textContent = state.lang === 'bn' ? 'অ্যাপ ইনস্টল করুন (PWA)' : 'Install App (PWA)';
+          b.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (_) {}
+            deferredInstallPrompt = null;
+            b.remove();
+            pop.classList.remove('open');
+          });
+          pop.insertBefore(b, pop.firstChild);
+        }
+      });
+      render(); return;
+        }
+
+        if (btn.id === 'btn-toggle-all-drills') {
+          const dayObj = DAYS_21.find((d) => d.day === state.selectedDay) || DAYS_21[0];
+          const allOpen = dayObj.tasksEn.every((_, idx) => !!expandedDrills[`${dayObj.day}:${idx}`]);
+          dayObj.tasksEn.forEach((_, idx) => { expandedDrills[`${dayObj.day}:${idx}`] = !allOpen; });
+          render(); return;
+        }
+
+        if (btn.id === 'btn-save-day-note') {
+          const d = state.selectedDay;
+          const entry = {
+            run400: (document.getElementById('inp-day-run')?.value || '').trim().slice(0, 20),
+            pushups: (document.getElementById('inp-day-push')?.value || '').trim().slice(0, 10),
+            rope: (document.getElementById('inp-day-rope')?.value || '').trim().slice(0, 24),
+            duration: (document.getElementById('inp-day-dur')?.value || '').trim().slice(0, 10),
+            note: (document.getElementById('inp-day-note')?.value || '').trim().slice(0, 140)
+          };
+          state.dailyLogs[d] = entry;
+          state.dayNotes[d] = entry.note;
+          save(); toast(state.lang === 'bn' ? 'দৈনিক তথ্য সেভ হয়েছে।' : 'Daily info saved.'); return;
+        }
+
+        const tf = btn.getAttribute('data-tfilter');
+        if (tf) { state.trackerFilter = tf; save(); render(); return; }
+
+        if (btn.id === 'btn-timer-toggle') { if (timer.running) stopTimerLoop(); else startTimerLoop(); return; }
+        if (btn.id === 'btn-timer-regroup') {
+          if (timer.mode === 'countdown') { timer.remSec += 15; timer.totalSec += 15; updateTimerDom(); toast('+15s Regroup added.'); }
+          return;
+        }
+        if (btn.id === 'btn-timer-reset') { stopTimerLoop(); timer.remSec = timer.totalSec; timer.elapsedMs = 0; updateTimerDom(); return; }
+        if (btn.id === 'btn-sound-toggle') { state.soundOn = !state.soundOn; save(); render(); return; }
+        const pre = btn.getAttribute('data-preset');
+        if (pre) {
+          const [mode, sec, lbl] = pre.split(':');
+          stopTimerLoop(); timer.mode = mode; timer.totalSec = Number(sec); timer.remSec = Number(sec); timer.elapsedMs = 0; timer.label = lbl;
+          updateTimerDom();
+          toast(state.lang === 'bn' ? `টাইমার প্রস্তুত: ${lbl}` : `Timer loaded: ${lbl}`);
+          return;
+        }
+
+        const gKey = btn.getAttribute('data-toggle-gate');
+        if (gKey) { state.gateChecks[gKey] = !state.gateChecks[gKey]; save(); render(); return; }
+
+        if (btn.id === 'btn-add-mock') {
+          const label = (document.getElementById('mk-label')?.value || '').trim() || `Day ${state.selectedDay} Test`;
+          const run = (document.getElementById('mk-run')?.value || '').trim();
+          const push = (document.getElementById('mk-push')?.value || '').trim();
+          const rope = (document.getElementById('mk-rope')?.value || '').trim();
+          if (!run && !push && !rope) { toast(state.lang === 'bn' ? 'অন্তত একটি স্কোর লিখুন।' : 'Enter at least one metric.'); return; }
+          state.mockLogs.unshift({ id: 'mk_' + Date.now(), label: label.slice(0, 40), run: run.slice(0, 20), push: push.slice(0, 10), rope: rope.slice(0, 24), date: new Date().toISOString().slice(0, 10) });
+          awardMerit(35);
+          save(); toast(state.lang === 'bn' ? 'মক টেস্ট সংরক্ষিত হয়েছে।' : 'Mock test logged.'); render(); return;
+        }
+
+        const delMock = btn.getAttribute('data-del-mock');
+        if (delMock) { state.mockLogs = state.mockLogs.filter((x) => x.id !== delMock); save(); render(); return; }
+
+        if (btn.id === 'btn-export-json') {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'iron_drill_backup.json'; a.click();
+          URL.revokeObjectURL(url); pop.classList.remove('open');
+          toast(state.lang === 'bn' ? 'ব্যাকআপ ডাউনলোড হয়েছে।' : 'Backup exported.'); return;
+        }
+        if (btn.id === 'btn-import-json') { document.getElementById('inp-import-json')?.click(); pop.classList.remove('open'); return; }
+      });
+
+      document.addEventListener('input', (e) => {
+        if (e.target.id === 'inp-bmi-ft') {
+          const v = Number(e.target.value);
+          if (Number.isFinite(v) && v >= 3 && v <= 8) {
+            state.bmi.heightFt = Math.floor(v);
+            save();
+            updateBmiDom();
+          }
+        } else if (e.target.id === 'inp-bmi-in') {
+          const v = Number(e.target.value);
+          if (Number.isFinite(v) && v >= 0 && v <= 11.9) {
+            state.bmi.heightIn = v;
+            save();
+            updateBmiDom();
+          }
+        } else if (e.target.id === 'inp-bmi-w') {
+          const v = Number(e.target.value);
+          if (Number.isFinite(v) && v >= 25 && v <= 180) {
+            state.bmi.weightKg = v;
+            save();
+            updateBmiDom();
+          }
+        } else if (e.target.hasAttribute('data-daily-field')) {
+          const field = e.target.getAttribute('data-daily-field');
+          const d = state.selectedDay;
+          const cur = getDailyLog(d);
+          cur[field] = String(e.target.value || '').slice(0, field === 'note' ? 140 : 24);
+          state.dailyLogs[d] = cur;
+          if (field === 'note') state.dayNotes[d] = cur.note;
+          save();
+        } else if (e.target.hasAttribute('data-inline-note')) {
+          const d = Number(e.target.getAttribute('data-inline-note'));
+          const val = e.target.value.slice(0, 140);
+          state.dayNotes[d] = val;
+          const cur = getDailyLog(d);
+          cur.note = val;
+          state.dailyLogs[d] = cur;
+          save();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target && e.target.hasAttribute('data-daily-field')) {
+          e.preventDefault();
+          document.getElementById('btn-save-day-note')?.click();
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'inp-import-json' && e.target.files && e.target.files[0]) {
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const p = JSON.parse(String(r.result || '{}'));
+              if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('bad');
+              state = hydrateState(p);
+              lastRenderedQuoteKey = '';
+              save(); render();
+              toast(state.lang === 'bn' ? 'ব্যাকআপ লোড হয়েছে।' : 'Backup imported.');
+            } catch (_) { toast(state.lang === 'bn' ? 'অবৈধ ব্যাকআপ ফাইল।' : 'Invalid backup file.'); }
+          };
+          r.readAsText(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
